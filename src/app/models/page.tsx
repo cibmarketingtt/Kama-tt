@@ -8,7 +8,7 @@ import { vehicles } from "@/lib/vehicles";
 export const metadata: Metadata = {
   title: "Models — Vans & Trucks",
   description:
-    "Explore the KAMA range in Trinidad & Tobago: S7 Panel Van, SP7 12-seat Passenger Van, V-Series 3400 Single Cab and Double Cab trucks.",
+    "Explore the KAMA light commercial range in Trinidad & Tobago: S7 Panel Van, SP7 12-seat Passenger Van, V-Series 3400 Single Cab and Double Cab trucks.",
 };
 
 export default function ModelsPage() {
@@ -21,10 +21,10 @@ export default function ModelsPage() {
           <div className="lg:col-span-5">
             <p className="eyebrow text-cyan-accent">The KAMA range</p>
             <h1 className="font-headline mt-6 text-[2.5rem] leading-[1] text-balance sm:text-6xl lg:text-[min(3.6vw,3.5rem)]">
-              The most affordable commercial vehicles <span className="text-cyan-accent">are here.</span>
+              The most affordable light commercial vehicles <span className="text-cyan-accent">are here.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-              Two vans. Two trucks. One proven 120 hp 1.6L petrol powertrain, factory A/C, Apple CarPlay &amp; Android Auto and a
+              Two vans. Two trucks. One proven 120 hp 1.6L gasoline engine, factory A/C, Apple CarPlay &amp; Android Auto and a
               reversing camera — standard on every model.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -44,7 +44,7 @@ export default function ModelsPage() {
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">{fam === "van" ? "Light-duty vans" : "Light trucks"}</p>
+                <p className="eyebrow">{fam === "van" ? "Light commercial vans" : "Light commercial trucks"}</p>
                 <h2 className="font-badge mt-4 text-4xl text-navy-950 sm:text-5xl">{fam === "van" ? "Vans" : "Trucks"}</h2>
               </div>
               <p className="max-w-md border-line text-muted lg:border-l lg:pl-8">

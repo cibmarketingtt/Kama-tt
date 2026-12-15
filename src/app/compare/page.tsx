@@ -8,7 +8,7 @@ import { fmt, formatPrice, powertrain, vehicles, type Vehicle } from "@/lib/vehi
 
 export const metadata: Metadata = {
   title: "Compare models",
-  description: "Compare the KAMA S7 Panel Van, SP7 Passenger Van and V-Series 3400 Single & Double Cab side by side.",
+  description: "Compare KAMA light commercial vehicles: the S7 Panel Van, SP7 Passenger Van and V-Series 3400 Single & Double Cab side by side.",
 };
 
 type Row = { label: string; get: (v: Vehicle) => React.ReactNode; best?: (v: Vehicle) => boolean };
@@ -59,7 +59,7 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: "Powertrain",
     rows: [
-      { label: "Engine", get: () => "1.6L petrol (1,597 cc)" },
+      { label: "Engine", get: () => "1.6L gasoline (1,597 cc)" },
       { label: "Power / torque", get: () => `${powertrain.powerHp} hp / ${powertrain.torqueNm} N·m` },
       { label: "Transmission", get: () => "5-speed manual" },
       { label: "Fuel economy", get: () => `${powertrain.economyKmL} km/L` },
@@ -89,7 +89,7 @@ export default function ComparePage() {
         imagePosition="50% 50%"
         eyebrow="Compare"
         title="Find the KAMA that fits your business."
-        lead="Every KAMA shares the same proven 120 hp 1.6L petrol powertrain and core equipment. Here's how the four models differ."
+        lead="Every KAMA is a light commercial vehicle with the same proven 120 hp 1.6L gasoline engine and core equipment. Here's how the four models differ."
       />
       <section className="py-16 sm:py-24">
         <div className="container-x">

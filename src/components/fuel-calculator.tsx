@@ -181,8 +181,15 @@ export function FuelCalculator({
 
         <p className="flex gap-3 border-t border-line px-7 py-5 text-sm text-muted sm:px-8">
           <Fuel className="mt-0.5 size-4 shrink-0 text-kama-600" />
-          Estimates use the manufacturer&apos;s rated {economyKmL} km/L.
-          Real-world use varies with load, traffic, A/C and driving style.
+          <span>
+            Estimates use the manufacturer&apos;s rated {economyKmL} km/L.
+            Real-world use varies with load, traffic, A/C and driving style.{" "}
+            Diesel costs less per litre, but fuel is only part of the picture:{" "}
+            <a href="#why-gas" className="font-medium text-kama-600 underline-offset-4 hover:underline">
+              see why gas costs less to own
+            </a>
+            .
+          </span>
         </p>
       </div>
     </div>

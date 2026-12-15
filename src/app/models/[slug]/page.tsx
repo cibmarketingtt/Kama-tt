@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import { Gallery } from "@/components/gallery";
+import { GasAdvantagesCompact } from "@/components/gas-advantages";
 import { featureIcons } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
@@ -37,7 +38,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   const keyStats = [
     { k: "Payload", v: fmt(v.payloadKg), u: "kg" },
     { k: "Seats", v: String(v.seats) },
-    { k: "1.6L petrol", v: String(powertrain.powerHp), u: "hp" },
+    { k: "1.6L gasoline", v: String(powertrain.powerHp), u: "hp" },
     v.cargoFt
       ? { k: v.family === "van" ? "Cargo length" : "Bed length", v: v.cargoFt.split(" × ")[0], u: "ft" }
       : { k: "Gross vehicle weight", v: fmt(v.gvwKg), u: "kg" },
@@ -45,6 +46,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   const subnav = [
     ["overview", "Overview"],
     ["uses", "Uses"],
+    ["why-gas", "Why gas"],
     ["dimensions", "Dimensions"],
     ["gallery", "Gallery"],
     ["specs", "Specifications"],
@@ -93,7 +95,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           <div className="lg:col-span-5">
             <Reveal>
               <p className="eyebrow text-cyan-accent">
-                {v.family === "van" ? "KAMA Vans" : "KAMA Trucks"} · {v.code}
+                {v.family === "van" ? "Light commercial van" : "Light commercial truck"} · {v.code}
               </p>
               <h1 className="mt-6 leading-[0.88]">
                 <span
@@ -198,6 +200,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
       {/* Real-world uses and payload examples */}
       <UseCases v={v} />
+      <GasAdvantagesCompact v={v} />
 
       {/* Dimensions */}
       <section id="dimensions" className="relative isolate overflow-hidden bg-navy-950 py-24 text-white sm:py-28">

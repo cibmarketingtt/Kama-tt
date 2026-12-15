@@ -88,7 +88,7 @@ export type Vehicle = {
 /* ------------------------------------------------------------------ */
 
 export const powertrain = {
-  engine: "1.6L petrol, 4-cylinder",
+  engine: "1.6L gasoline, 4-cylinder",
   engineModel: "DAM16KR (DAE)",
   displacementCc: 1597,
   powerKw: 90,
@@ -172,7 +172,7 @@ export const vehicles: Vehicle[] = [
     family: "van",
     tagline: "The Cargo Commander.",
     intro:
-      "Maximum volume for real-world deliveries. A 9.5-foot cargo floor, 1,500 kg payload and wide-opening doors — with the cabin comfort and tech that keep your drivers focused all day.",
+      "A light commercial van with maximum volume for real-world deliveries. A 9.5-foot cargo floor, 1,500 kg payload and wide-opening doors — with the cabin comfort and tech that keep your drivers focused all day.",
     card: { src: s7Studio, alt: "KAMA S7 Panel Van, front three-quarter view" },
     lifestyle: { src: s7RearOpen, alt: "KAMA S7 Panel Van with 50/50 rear doors open showing the empty cargo bay" },
     gallery: [
@@ -263,7 +263,7 @@ export const vehicles: Vehicle[] = [
     family: "truck",
     tagline: "Maximum bed. Maximum business.",
     intro:
-      "An 11.5-foot drop-side cargo bed and a 1,500 kg payload make the Single Cab a serious workhorse — for hardware, produce, construction and delivery.",
+      "An 11.5-foot drop-side cargo bed and a 1,500 kg payload make the Single Cab a hard-working light truck for hardware, produce, construction and delivery.",
     card: { src: scStudio, alt: "KAMA V-Series 3400 Single Cab, front three-quarter view" },
     lifestyle: { src: scSide, alt: "V-Series 3400 Single Cab side profile showing long cargo bed" },
     gallery: [
@@ -294,7 +294,7 @@ export const vehicles: Vehicle[] = [
       { icon: "ruler", title: "11.48 ft cargo bed", text: "3.5 m × 1.82 m drop-side bed with cab-guard rack." },
       { icon: "weight", title: "1,500 kg payload", text: "Rated to carry a tonne and a half, every day." },
       { icon: "users", title: "Seats 3", text: "Room for the driver and two crew." },
-      { icon: "engine", title: "120 hp 1.6L petrol", text: "90 kW and 158 Nm through a 5-speed manual." },
+      { icon: "engine", title: "120 hp 1.6L gasoline", text: "90 kW and 158 Nm through a 5-speed manual." },
       { icon: "snow", title: "A/C & power windows", text: "Car-like comfort in a working truck." },
       { icon: "camera", title: "Reverse camera", text: "MP5 multimedia with reversing camera, CarPlay & Android Auto." },
     ],
@@ -309,11 +309,11 @@ export const vehicles: Vehicle[] = [
     family: "truck",
     tagline: "Carries the crew. Hauls the load.",
     intro:
-      "Designed to haul heavy equipment in the bed while comfortably accommodating the crew inside. Six seats, four doors and a 1,500 kg payload — a double cab layout that works for people and payload.",
+      "Carries the crew inside and its tools and equipment in the bed. Six seats, four doors and a 1,500 kg payload: a light commercial double cab that works for people and payload.",
     card: { src: dcStudio, alt: "KAMA V-Series 3400 Double Cab, front three-quarter view" },
     lifestyle: { src: dcCoast, alt: "Double Cab hauling generators and tool cases along the coast" },
     gallery: [
-      { src: dcCoast, alt: "Double Cab hauling equipment on a coastal road", caption: "Built to carry heavy equipment" },
+      { src: dcCoast, alt: "Double Cab hauling equipment on a coastal road", caption: "Built to carry the crew's equipment" },
       { src: dcStudio, alt: "Double Cab front three-quarter", caption: "V-Series 3400 Double Cab" },
       { src: dcSide, alt: "Double Cab side profile", caption: "Four doors, six seats" },
       { src: truckRear, alt: "Truck rear with KAMA mud flap", caption: "Rear view" },
@@ -340,7 +340,7 @@ export const vehicles: Vehicle[] = [
       { icon: "users", title: "Seats 6", text: "3+3 seating across four doors — the whole crew, one trip." },
       { icon: "weight", title: "1,500 kg payload", text: "Generators, tools and materials in the bed." },
       { icon: "ruler", title: "9.84 ft cargo bed", text: "2.35 m × 1.63 m drop-side bed with cab-guard rack." },
-      { icon: "engine", title: "120 hp 1.6L petrol", text: "Powerful performance under full load." },
+      { icon: "engine", title: "120 hp 1.6L gasoline", text: "Powerful performance under full load." },
       { icon: "shield", title: "Stable & safe", text: "ABS, fog lamps and a collapsible steering column." },
       { icon: "snow", title: "A/C, CarPlay & Android Auto", text: "Comfort and connectivity for every shift." },
     ],

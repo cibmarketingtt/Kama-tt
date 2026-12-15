@@ -1,8 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { buildAdfXml } from "@/lib/adf";
-import { deliverLead } from "@/lib/lead-delivery";
+import { buildLeadSummary, deliverLead, emailConfigured, leadsRecipient } from "@/lib/lead-delivery";
 import { leadSchema } from "@/lib/lead-schema";
 
 // Best-effort in-memory rate limit (per server instance).
@@ -17,15 +16,6 @@ function rateLimited(ip: string) {
   hits.set(ip, recent);
   return recent.length > MAX_PER_WINDOW;
 }
-
-const channelsConfigured = () =>
-  Boolean(
-    process.env.CDK_ADF_ENDPOINT ||
-      (process.env.SMTP_HOST &&
-        (process.env.CDK_ADF_EMAIL ||
-          process.env.LEAD_NOTIFY_EMAIL ||
-          Object.keys(process.env).some((k) => k.startsWith("CDK_ADF_EMAIL_")))),
-  );
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -54,25 +44,25 @@ export async function POST(request: Request) {
   if (lead.website || tooFast) return Response.json({ ok: true, id: randomUUID() });
 
   const leadId = `KAMA-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomUUID().slice(0, 8).toUpperCase()}`;
-  const xml = buildAdfXml(lead, leadId);
 
-  if (!channelsConfigured()) {
+  if (!emailConfigured()) {
     if (process.env.NODE_ENV !== "production") {
-      // Local development: keep the ADF so you can inspect exactly what CDK will receive.
+      // Local development: keep a copy of what the sales team would receive.
       const dir = path.join(process.cwd(), ".leads");
       await mkdir(dir, { recursive: true });
-      await writeFile(path.join(dir, `${leadId}.xml`), xml);
-      console.info(`[leads] No delivery configured — saved .leads/${leadId}.xml`);
+      const text = [`To: ${leadsRecipient()}`, "", ...buildLeadSummary(lead).map(([k, v]) => `${k}: ${v}`)].join("\n");
+      await writeFile(path.join(dir, `${leadId}.txt`), text);
+      console.info(`[leads] Email not configured — saved .leads/${leadId}.txt`);
       return Response.json({ ok: true, id: leadId, dev: true });
     }
-    console.error("[leads] No delivery channel configured; lead not sent", leadId);
+    console.error("[leads] SMTP not configured; lead not sent", leadId);
     return Response.json(
       { ok: false, message: "Online booking is temporarily unavailable. Please call your nearest branch." },
       { status: 503 },
     );
   }
 
-  const results = await deliverLead(lead, leadId, xml);
+  const results = await deliverLead(lead, leadId);
   const delivered = results.some((r) => r.ok && r.channel !== "customer-email");
   const failures = results.filter((r) => !r.ok);
   if (failures.length) console.error("[leads] delivery issues", leadId, failures);

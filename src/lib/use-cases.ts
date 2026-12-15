@@ -147,7 +147,7 @@ export const useCases: Record<string, UseCaseContent> = {
 
   "v-series-3400-single-cab": {
     title: "Who the Single Cab works for.",
-    lead: "The longest bed in the range, 11.48 feet with drop sides, plus a 1,500 kg payload and dual rear tyres for heavy, awkward and long loads.",
+    lead: "The longest bed in the range, 11.48 feet with drop sides, plus a 1,500 kg payload and dual rear tyres for bulky, awkward and long loads.",
     cases: [
       {
         icon: BrickWall,

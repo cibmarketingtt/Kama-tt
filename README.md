@@ -42,24 +42,21 @@ npm run build && npm start
 - **Photos:** `src/assets/images/` (imported statically, so Next.js generates AVIF/WebP and blur placeholders)
 - **Spec-sheet PDFs:** `public/brochures/`
 
-## Leads → CDK (ADF/XML)
+## Test drive & quote requests
 
-Every form submission goes to `POST /api/leads`. The route validates it, rejects spam (honeypot, timing
-check, rate limit) and builds an **ADF 1.0 XML** lead (`src/lib/adf.ts`), the standard format CDK
-ingests. Delivery is configured entirely with environment variables (see `.env.example`):
+Every form submission goes to `POST /api/leads`. The route validates it and rejects spam (honeypot,
+timing check, rate limit), then `src/lib/lead-delivery.ts` emails a formatted summary to the sales
+team at **R.dabideen@southernsalestt.com**. The customer's email is set as Reply-To, so sales can
+answer with one click.
 
-1. **CDK ADF email:** set `CDK_ADF_EMAIL` and the SMTP settings. Per-branch overrides are supported.
-2. **CDK HTTP endpoint:** set `CDK_ADF_ENDPOINT` (and `CDK_ADF_AUTH` if needed).
-3. **Sales inbox copy:** `LEAD_NOTIFY_EMAIL` (formatted HTML with the XML attached).
-4. **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
+Configure it with environment variables (see `.env.example`):
 
-ADF mapping: `interest="test-drive"` for test drives and `"buy"` for quotes. The model goes in
-`<model>` and the factory code in `<trim>`. The customer's date, company, quantity, branch and
-comments go in `<customer><comments>`. The branch also goes in `<vendor>`, with an optional CDK store ID.
+- **SMTP account (required to send):** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
+- **Recipient:** `LEADS_EMAIL` overrides the default address (comma-separate for more than one).
+- **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
 
-In `npm run dev` with nothing configured, leads are saved to `.leads/<id>.xml` so you can see exactly
-what CDK will receive. In production with nothing configured, the API returns 503 and the form asks
-the customer to call.
+In `npm run dev` without SMTP, requests are saved to `.leads/<id>.txt`. In production without SMTP, the
+API returns 503 and the form asks the customer to call.
 
 ## Deploying
 

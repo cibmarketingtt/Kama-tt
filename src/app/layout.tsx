@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "KAMA Trinidad & Tobago — Commercial Vans & Trucks",
+    default: "KAMA Trinidad & Tobago — Light Commercial Vans & Trucks",
     template: "%s | KAMA Trinidad & Tobago",
   },
   description: site.description,

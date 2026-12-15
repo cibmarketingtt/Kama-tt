@@ -22,8 +22,8 @@ export default function PrivacyPage() {
           </p>
           <h2>How we use it</h2>
           <p>
-            We use your details only to respond to your request and to follow up about it. Your request is passed to our
-            dealership management system (CDK) and to the showroom you select. We do not sell your information.
+            We use your details only to respond to your request and to follow up about it. Your request is emailed to our sales
+            team, who arrange it with the showroom you select. We do not sell your information.
           </p>
           <h2>Your choices</h2>
           <p>

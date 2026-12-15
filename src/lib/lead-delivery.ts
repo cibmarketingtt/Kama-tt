@@ -1,30 +1,57 @@
 import "server-only";
 
 import nodemailer, { type Transporter } from "nodemailer";
-import { buildLeadSummary } from "./adf";
 import { leadTypeLabels, leadTypeNouns, type Lead } from "./lead-schema";
 import { locations, site } from "./site";
 import { getVehicle } from "./vehicles";
 
 /*
-  Delivery channels (configure any combination in .env — see .env.example):
+  Test drive and quote requests are emailed to the Southern Sales team.
 
-  1. CDK ADF email  — CDK_ADF_EMAIL (or per-branch CDK_ADF_EMAIL_SAN_FERNANDO, …)
-                      The ADF XML is the plain-text body *and* attached as lead.xml.
-  2. CDK ADF HTTP   — CDK_ADF_ENDPOINT (+ optional CDK_ADF_AUTH header value)
-                      The ADF XML is POSTed with Content-Type: application/xml.
-  3. Dealer inbox   — LEAD_NOTIFY_EMAIL: a readable HTML copy for the sales team.
-  4. Customer       — SEND_CUSTOMER_CONFIRMATION=true sends an acknowledgement.
+  - LEADS_EMAIL   Who receives the requests (comma-separate for more than one).
+                  Defaults to the sales inbox below.
+  - SEND_CUSTOMER_CONFIRMATION=true also emails the customer an acknowledgement.
 
-  Email channels need SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM.
+  Sending needs an SMTP account: SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM.
 */
+const DEFAULT_LEADS_EMAIL = "R.dabideen@southernsalestt.com";
 
-type Result = { channel: string; ok: boolean; error?: string };
+export const leadsRecipient = () => process.env.LEADS_EMAIL || DEFAULT_LEADS_EMAIL;
+export const emailConfigured = () => Boolean(process.env.SMTP_HOST);
 
-const envKey = (id: string) => id.toUpperCase().replace(/-/g, "_");
+type Result = { channel: "sales-email" | "customer-email"; ok: boolean; error?: string };
 
-function adfRecipientFor(lead: Lead) {
-  return process.env[`CDK_ADF_EMAIL_${envKey(lead.location)}`] || process.env.CDK_ADF_EMAIL || null;
+/** Time in Trinidad & Tobago (AST, UTC-4, no daylight saving). */
+function ttTime(d = new Date()) {
+  return new Intl.DateTimeFormat("en-TT", {
+    timeZone: "America/Port_of_Spain",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(d);
+}
+
+export function buildLeadSummary(lead: Lead) {
+  const v = getVehicle(lead.model);
+  const loc = locations.find((l) => l.id === lead.location);
+  const lines: [string, string | number | undefined][] = [
+    ["Request", leadTypeLabels[lead.type]],
+    ["Model", v?.fullName ?? lead.model],
+    ["Showroom", loc?.name],
+    ["Name", `${lead.firstName} ${lead.lastName}`],
+    ["Phone", lead.phone],
+    ["Email", lead.email],
+    ["Preferred contact", lead.contactPref],
+    ["Company", lead.company],
+    ["Preferred date", lead.preferredDate],
+    ["Preferred time", lead.preferredTime],
+    ["Quantity", lead.quantity],
+    ["Purchase plan", lead.purchasePlan],
+    ["Timeframe", lead.timeframe],
+    ["Comments", lead.comments],
+    ["Received", ttTime()],
+    ["Submitted from", lead.sourceUrl],
+  ];
+  return lines.filter(([, val]) => val !== undefined && val !== "") as [string, string | number][];
 }
 
 let transporter: Transporter | null = null;
@@ -52,70 +79,36 @@ function summaryHtml(lead: Lead, leadId: string) {
   return `<div style="max-width:620px;margin:auto;border:1px solid #e3e5f2;border-radius:12px;overflow:hidden">
   <div style="background:#1d1e87;color:#fff;padding:20px 24px;font:bold 18px Arial">New ${escHtml(leadTypeLabels[lead.type])} request</div>
   <table style="width:100%;border-collapse:collapse">${rows}</table>
-  <div style="padding:14px 24px;color:#8a8db0;font:12px Arial;border-top:1px solid #e3e5f2">Lead ID ${escHtml(leadId)} · ADF/XML attached · ${escHtml(site.url)}</div></div>`;
+  <div style="padding:14px 24px;color:#8a8db0;font:12px Arial;border-top:1px solid #e3e5f2">Reply to this email to answer the customer directly · Ref ${escHtml(leadId)} · ${escHtml(site.url)}</div></div>`;
 }
 
-export async function deliverLead(lead: Lead, leadId: string, xml: string): Promise<Result[]> {
-  const results: Result[] = [];
+export async function deliverLead(lead: Lead, leadId: string): Promise<Result[]> {
   const mail = getTransport();
+  if (!mail) return [{ channel: "sales-email", ok: false, error: "SMTP not configured" }];
+
+  const results: Result[] = [];
   const from = process.env.SMTP_FROM || `KAMA Website <no-reply@kamamotors.co.tt>`;
   const v = getVehicle(lead.model);
   const loc = locations.find((l) => l.id === lead.location);
   const subject = `${leadTypeLabels[lead.type]} — ${v?.fullName ?? lead.model} — ${lead.firstName} ${lead.lastName} (${loc?.name})`;
-  const attachment = { filename: `lead-${leadId}.xml`, content: xml, contentType: "application/xml" };
 
-  // 1. CDK via ADF email
-  const adfTo = adfRecipientFor(lead);
-  if (adfTo) {
-    if (!mail) results.push({ channel: "cdk-email", ok: false, error: "SMTP not configured" });
-    else
-      try {
-        await mail.sendMail({ from, to: adfTo, subject: `ADF Lead: ${subject}`, text: xml, attachments: [attachment] });
-        results.push({ channel: "cdk-email", ok: true });
-      } catch (e) {
-        results.push({ channel: "cdk-email", ok: false, error: String(e) });
-      }
+  try {
+    await mail.sendMail({
+      from,
+      to: leadsRecipient(),
+      replyTo: lead.email,
+      subject,
+      html: summaryHtml(lead, leadId),
+      text: buildLeadSummary(lead)
+        .map(([k, val]) => `${k}: ${val}`)
+        .join("\n"),
+    });
+    results.push({ channel: "sales-email", ok: true });
+  } catch (e) {
+    results.push({ channel: "sales-email", ok: false, error: String(e) });
   }
 
-  // 2. CDK via HTTP POST
-  if (process.env.CDK_ADF_ENDPOINT) {
-    try {
-      const res = await fetch(process.env.CDK_ADF_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/xml; charset=utf-8",
-          ...(process.env.CDK_ADF_AUTH ? { Authorization: process.env.CDK_ADF_AUTH } : {}),
-        },
-        body: xml,
-        signal: AbortSignal.timeout(15000),
-      });
-      results.push({ channel: "cdk-http", ok: res.ok, error: res.ok ? undefined : `HTTP ${res.status}` });
-    } catch (e) {
-      results.push({ channel: "cdk-http", ok: false, error: String(e) });
-    }
-  }
-
-  // 3. Readable copy for the dealership
-  const notify = process.env.LEAD_NOTIFY_EMAIL ?? "";
-  if (notify && mail) {
-    try {
-      await mail.sendMail({
-        from,
-        to: notify,
-        replyTo: lead.email,
-        subject,
-        html: summaryHtml(lead, leadId),
-        text: buildLeadSummary(lead).map(([k, val]) => `${k}: ${val}`).join("\n"),
-        attachments: [attachment],
-      });
-      results.push({ channel: "notify-email", ok: true });
-    } catch (e) {
-      results.push({ channel: "notify-email", ok: false, error: String(e) });
-    }
-  }
-
-  // 4. Customer acknowledgement
-  if (process.env.SEND_CUSTOMER_CONFIRMATION === "true" && mail) {
+  if (process.env.SEND_CUSTOMER_CONFIRMATION === "true") {
     try {
       await mail.sendMail({
         from,

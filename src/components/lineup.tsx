@@ -135,7 +135,7 @@ export function Lineup() {
           </p>
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-navy-950">
             {[
-              "1.6L · 120 hp petrol",
+              "1.6L · 120 hp gasoline",
               "Factory A/C",
               "CarPlay & Android Auto",
               "Reversing camera",

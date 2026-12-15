@@ -19,6 +19,7 @@ import vansImg from "@/assets/images/vans-lineup.jpg";
 import trucksImg from "@/assets/images/trucks-lineup.jpg";
 import sp7Img from "@/assets/images/sp7-studio.jpg";
 import doubleCabImg from "@/assets/images/v3400-double-studio.jpg";
+import { GasAdvantages } from "@/components/gas-advantages";
 import { HeroLineups } from "@/components/hero-lineups";
 import { Lineup } from "@/components/lineup";
 import { Reveal } from "@/components/reveal";
@@ -41,6 +42,7 @@ export default function Home() {
     <>
       <Hero />
       <Range />
+      <GasAdvantages />
       <BuiltForBusiness />
       <CrewBanner />
       <WhyKama />
@@ -73,7 +75,7 @@ function Hero() {
                 You can depend on KAMA<span className="text-cyan-accent">.</span>
               </p>
               <p className="mt-3 max-w-md text-base text-white/70 sm:text-lg">
-                Reliable, affordable vans and trucks — built to work as hard as
+                Reliable, affordable light commercial vans and trucks — built to work as hard as
                 you do, and backed by Southern Sales across Trinidad and Tobago.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -121,7 +123,7 @@ function Hero() {
           <div className="cut relative shadow-[0_30px_60px_-30px_rgba(11,13,46,0.45)]">
             <SpecStrip
               items={[
-                { k: "1.6L petrol engine", v: "120", u: "hp" },
+                { k: "1.6L gasoline engine", v: "120", u: "hp" },
                 { k: "Payload capacity", v: "1,500", u: "kg" },
                 { k: "Seats in the SP7", v: "12" },
                 { k: "Fuel economy", v: "12.1", u: "km/L" },
@@ -146,7 +148,7 @@ function Range() {
             layout="split"
             eyebrow="The range"
             title={<span id="range-title">Four models. One job: work.</span>}
-            lead="Two vans and two trucks on one proven 1.6L powertrain — with the cabin tech you'd expect in a car."
+            lead="Two vans and two trucks: light commercial vehicles on one proven 1.6L gasoline engine, with the cabin tech you'd expect in a car."
             aside={
               <ButtonLink href="/compare" variant="outline">
                 Compare all models <ArrowRight className="size-4" />
@@ -306,7 +308,7 @@ function BuiltForBusiness() {
                 <span className="ml-1.5 text-2xl text-cyan-accent">kg</span>
               </p>
               <p className="mt-3 text-white/70">
-                S7 Panel Van and both V-Series 3400 trucks
+                Light commercial capacity in the S7 Panel Van and both V-Series 3400 trucks
               </p>
             </div>
           </Reveal>
@@ -364,7 +366,7 @@ function CrewBanner() {
             Hauls the load<span className="text-cyan-accent">.</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg text-white/75">
-            Heavy equipment in the bed, the whole crew comfortable inside. Six
+            Tools and equipment in the bed, the whole crew comfortable inside. Six
             seats, four doors and a 1,500 kg payload.
           </p>
           <dl className="mt-8 grid max-w-xl grid-cols-3 border-y border-white/15">
@@ -471,8 +473,9 @@ function WhyKama() {
           <Reveal className="space-y-5 text-lg leading-relaxed text-muted lg:col-span-6">
             <p>
               KAMA has earned global trust for durable, high-performance
-              commercial vehicles — from light-duty transporters to heavy-duty
-              workhorses, each engineered for efficiency, endurance and value.
+              commercial vehicles, each engineered for efficiency, endurance and
+              value. Here, the range is built around light commercial vans and
+              trucks, sized for the way local businesses work.
             </p>
             <p>
               In Trinidad and Tobago, every KAMA is sold and serviced by
