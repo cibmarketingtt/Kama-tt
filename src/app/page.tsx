@@ -12,18 +12,17 @@ import {
   SquareParking,
   Wrench,
 } from "lucide-react";
-import heroImg from "@/assets/images/s7-trinidad-highway.jpg";
 import cargoImg from "@/assets/images/s7-rear-doors-open.jpg";
 import seatingImg from "@/assets/images/sp7-seat-rows.jpg";
 import coastImg from "@/assets/images/v3400-double-cab-coast.jpg";
 import vansImg from "@/assets/images/vans-lineup.jpg";
 import trucksImg from "@/assets/images/trucks-lineup.jpg";
+import { HeroLineups } from "@/components/hero-lineups";
 import { Lineup } from "@/components/lineup";
 import { Reveal } from "@/components/reveal";
 import {
   ButtonLink,
   SectionHeading,
-  SlantPanel,
   Slashes,
   SpecStrip,
 } from "@/components/ui";
@@ -51,66 +50,67 @@ export default function Home() {
 function Hero() {
   return (
     <>
-      <section className="relative isolate flex flex-col overflow-hidden bg-navy-950 text-white lg:min-h-[100svh]">
-        {/* Photo: stacked on top on mobile, full-bleed behind the slanted panel on desktop */}
-        <div className="relative -z-30 aspect-[3/2] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:left-[30%] lg:aspect-auto">
-          <Image
-            src={heroImg}
-            alt="KAMA S7 Panel Van driving on a highway in Trinidad"
-            fill
-            priority
-            quality={90}
-            placeholder="blur"
-            sizes="(min-width: 1024px) 70vw, 100vw"
-            className="object-cover object-[50%_center] lg:animate-kenburns lg:object-[62%_center]"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.65)_0%,transparent_26%,transparent_86%,var(--color-navy-950)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(11,13,46,0.55)_0%,transparent_25%)]" />
+      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+        <div className="blueprint absolute inset-0 -z-20" />
+        <div className="absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_0%_0%,rgba(58,75,214,0.45),transparent_70%),radial-gradient(45%_50%_at_100%_100%,rgba(34,211,238,0.14),transparent_70%)]" />
+        {/* Brand slashes, top right */}
+        <Slashes className="absolute top-20 -right-16 -z-10 hidden h-64 w-auto text-kama-600/15 lg:block" />
+
+        <div className="container-x pt-28 pb-24 sm:pt-32 lg:pt-32 lg:pb-28">
+          <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <h1 className="text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:text-[min(3.5vw,3.6rem)] lg:whitespace-nowrap">
+                <span className="font-headline block">Your customers</span>
+                <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 pt-1 pb-2 sm:px-5">
+                  <span className="inline-block skew-x-12">Depend on you.</span>
+                </span>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.12} className="lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-10">
+              <p className="font-headline text-xl uppercase sm:text-2xl">
+                You can depend on KAMA<span className="text-cyan-accent">.</span>
+              </p>
+              <p className="mt-3 max-w-md text-base text-white/70 sm:text-lg">
+                Reliable, affordable vans and trucks — built to work as hard as
+                you do, and backed by Southern Sales across Trinidad and Tobago.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+                <ButtonLink href="/models" size="lg">
+                  Explore the range{" "}
+                  <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
+                </ButtonLink>
+                <ButtonLink
+                  href="/book?type=test_drive"
+                  size="lg"
+                  variant="outline-light"
+                >
+                  Book a test drive
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.2} className="mt-10 lg:mt-12">
+            <HeroLineups
+              slides={[
+                {
+                  img: vansImg,
+                  alt: "KAMA S7 Panel Van and SP7 Passenger Van parked by the sea",
+                  label: "Vans",
+                  models: "S7 Panel · SP7 Passenger",
+                  href: "/models#vans",
+                },
+                {
+                  img: trucksImg,
+                  alt: "KAMA V-Series 3400 Single Cab and Double Cab in front of a warehouse",
+                  label: "Trucks",
+                  models: "V-Series 3400 Single · Double Cab",
+                  href: "/models#trucks",
+                },
+              ]}
+            />
+          </Reveal>
         </div>
-
-        {/* Slanted navy panel with a double brand stripe on its edge (desktop) */}
-        <SlantPanel />
-
-        <div className="container-x relative flex flex-1 flex-col justify-center pt-8 pb-24 lg:pt-36 lg:pb-36">
-          <Reveal>
-            <h1 className="max-w-[11ch] text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:max-w-none lg:text-[min(4.15vw,4.25rem)]">
-              <span className="font-headline block">Your customers</span>
-              <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 pt-1 pb-2 sm:px-5">
-                <span className="inline-block skew-x-12">Depend on you.</span>
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="font-headline mt-7 text-xl uppercase sm:text-3xl">
-              You can depend on KAMA<span className="text-cyan-accent">.</span>
-            </p>
-            <p className="mt-4 max-w-md text-base text-white/70 sm:text-lg">
-              Reliable, affordable vans and trucks — built to work as hard as
-              you do, and backed by Southern Sales across Trinidad and Tobago.
-            </p>
-          </Reveal>
-          <Reveal
-            delay={0.24}
-            className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3"
-          >
-            <ButtonLink href="/models" size="lg">
-              Explore the range{" "}
-              <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
-            </ButtonLink>
-            <ButtonLink
-              href="/book?type=test_drive"
-              size="lg"
-              variant="outline-light"
-            >
-              Book a test drive
-            </ButtonLink>
-          </Reveal>
-        </div>
-
-        {/* Location tag, bottom-right over the photo */}
-        <p className="font-cond absolute right-8 bottom-24 hidden items-center gap-3 text-xs text-white/80 lg:flex">
-          <span className="h-px w-10 bg-white/50" /> S7 Panel Van · On the road
-          in Trinidad
-        </p>
       </section>
 
       {/* Spec strip overlaps the hero edge */}
