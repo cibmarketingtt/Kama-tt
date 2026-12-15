@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* KAMA T&T design tokens — sampled from the official KAMA / Southern Sales creative */
+@theme {
+  --color-kama-50: #eef0ff;
+  --color-kama-100: #dfe3ff;
+  --color-kama-200: #c2c9ff;
+  --color-kama-300: #9aa5fb;
+  --color-kama-400: #6f7ef0;
+  --color-kama-500: #4b5be3;
+  --color-kama-600: #3a4bd6; /* KAMA logo blue */
+  --color-kama-700: #2f3cb4;
+  --color-kama-800: #262f8f;
+  --color-navy-700: #2b2f7a; /* spec-sheet navy */
+  --color-navy-800: #1d1e87; /* campaign banner navy */
+  --color-navy-900: #14165e;
+  --color-navy-950: #0b0d2e;
+  --color-cyan-accent: #2ec5f5;
+  --color-mist: #f4f5fb;
+  --color-line: #e3e5f2;
+  --color-ink: #0b0d2e;
+  --color-muted: #5b5f86;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-kenburns: kenburns 22s ease-out both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes fadein {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-kama-600 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-kama-500;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  /* Expanded italic display type — echoes the "S7 PANEL VAN" campaign lockups */
+  .font-badge {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .font-headline {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-kama-600 uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-current;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .card-surface {
+    @apply rounded-3xl border border-line bg-white shadow-[0_1px_0_rgba(11,13,46,0.04),0_12px_40px_-18px_rgba(29,30,135,0.25)];
+  }
+  .input {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-[inset_0_1px_2px_rgba(11,13,46,0.04)] transition outline-none placeholder:text-muted/60 focus:border-kama-500 focus:ring-4 focus:ring-kama-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink/80;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

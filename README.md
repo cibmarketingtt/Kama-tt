@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KAMA Trinidad & Tobago — website
 
-## Getting Started
+Marketing and lead-capture site for KAMA commercial vehicles in Trinidad & Tobago, distributed by
+**Southern Sales & Service Company Limited**.
 
-First, run the development server:
+**Models:** S7 Panel Van · SP7 Passenger Van · V-Series 3400 Single Cab · V-Series 3400 Double Cab
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript
+- Tailwind CSS 4, Motion, Lucide icons
+- Self-hosted fonts: Poppins (brand body face) and Archivo Expanded (display)
+- Zod validation shared by the browser and the server; Nodemailer for SMTP
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Purpose |
+| --- | --- |
+| `/` | Home: hero, range, features, Double Cab story, why KAMA, showrooms |
+| `/models` | Vans and trucks |
+| `/models/[slug]` | Model page: highlights, dimensions, gallery and lightbox, specs (ft/metric), features, test-drive form |
+| `/compare` | All four models side by side |
+| `/book?type=test_drive\|quote\|service&model=<slug>` | Bookings (deep-linkable, pre-filled) |
+| `/contact` | Three showrooms, maps, socials |
+| `/privacy` | Privacy notice (**have legal review before launch**) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+- **Vehicles, specs, photos, copy:** `src/lib/vehicles.ts`
+- **Showrooms, phones, socials, domain:** `src/lib/site.ts`
+- **Brand colours and type:** `src/app/globals.css` (`@theme`)
+- **Photos:** `src/assets/images/` (imported statically, so Next.js generates AVIF/WebP and blur placeholders)
+- **Spec-sheet PDFs:** `public/brochures/`
 
-To learn more about Next.js, take a look at the following resources:
+## Leads → CDK (ADF/XML)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every form submission goes to `POST /api/leads`. The route validates it, rejects spam (honeypot, timing
+check, rate limit) and builds an **ADF 1.0 XML** lead (`src/lib/adf.ts`), the standard format CDK
+ingests. Delivery is configured entirely with environment variables (see `.env.example`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **CDK ADF email:** set `CDK_ADF_EMAIL` and the SMTP settings. Per-branch overrides are supported.
+2. **CDK HTTP endpoint:** set `CDK_ADF_ENDPOINT` (and `CDK_ADF_AUTH` if needed).
+3. **Sales inbox copy:** `LEAD_NOTIFY_EMAIL` (formatted HTML with the XML attached).
+4. **Service bookings:** route them to `SERVICE_LEADS_EMAIL` instead of CDK sales.
+5. **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
 
-## Deploy on Vercel
+ADF mapping: `interest="test-drive"` for test drives and `"buy"` for quotes. The model goes in
+`<model>` and the factory code in `<trim>`. The customer's date, company, quantity, branch and
+comments go in `<customer><comments>`. The branch also goes in `<vendor>`, with an optional CDK store ID.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In `npm run dev` with nothing configured, leads are saved to `.leads/<id>.xml` so you can see exactly
+what CDK will receive. In production with nothing configured, the API returns 503 and the form asks
+the customer to call.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying
+
+Works on any Node host. Vercel is the simplest: import the repo, add the environment variables and
+deploy. Point `kamamotors.co.tt` at it. Cache Components needs the Node.js runtime (the default).
