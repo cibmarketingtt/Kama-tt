@@ -17,6 +17,8 @@ import seatingImg from "@/assets/images/sp7-seat-rows.jpg";
 import coastImg from "@/assets/images/v3400-double-cab-coast.jpg";
 import vansImg from "@/assets/images/vans-lineup.jpg";
 import trucksImg from "@/assets/images/trucks-lineup.jpg";
+import sp7Img from "@/assets/images/sp7-studio.jpg";
+import doubleCabImg from "@/assets/images/v3400-double-studio.jpg";
 import { HeroLineups } from "@/components/hero-lineups";
 import { Lineup } from "@/components/lineup";
 import { Reveal } from "@/components/reveal";
@@ -425,15 +427,15 @@ function WhyKama() {
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {[
             {
-              img: vansImg,
-              alt: "KAMA S7 Panel Van and SP7 Passenger Van",
+              img: sp7Img,
+              alt: "KAMA SP7 Passenger Van, front three-quarter view",
               label: "Vans",
               sub: "S7 Panel · SP7 Passenger",
               href: "/models#vans",
             },
             {
-              img: trucksImg,
-              alt: "KAMA V-Series 3400 Single and Double Cab",
+              img: doubleCabImg,
+              alt: "KAMA V-Series 3400 Double Cab, front three-quarter view",
               label: "Trucks",
               sub: "V-Series 3400 Single · Double Cab",
               href: "/models#trucks",
@@ -441,7 +443,7 @@ function WhyKama() {
           ].map((t, i) => (
             <Reveal key={t.label} delay={i * 0.08}>
               <Link href={t.href} className="group cut relative block bg-navy-950 text-white">
-                <span className="relative block aspect-[5/2] overflow-hidden bg-mist">
+                <span className="relative block aspect-[16/10] overflow-hidden bg-mist">
                   <Image
                     src={t.img}
                     alt={t.alt}
