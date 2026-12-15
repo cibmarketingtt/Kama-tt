@@ -8,6 +8,7 @@ import { featureIcons } from "@/components/icons";
 import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
 import { SpecTable } from "@/components/spec-table";
+import { UseCases } from "@/components/use-cases";
 import { ButtonLink, SectionHeading, SlantPanel, SpecStrip, cx } from "@/components/ui";
 import { fmt, formatPrice, getVehicle, mmToFt, powertrain, vehicles } from "@/lib/vehicles";
 
@@ -43,6 +44,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   ];
   const subnav = [
     ["overview", "Overview"],
+    ["uses", "Uses"],
     ["dimensions", "Dimensions"],
     ["gallery", "Gallery"],
     ["specs", "Specifications"],
@@ -188,6 +190,9 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           </ul>
         </div>
       </section>
+
+      {/* Real-world uses and payload examples */}
+      <UseCases v={v} />
 
       {/* Dimensions */}
       <section id="dimensions" className="relative isolate overflow-hidden bg-navy-950 py-24 text-white sm:py-28">
