@@ -139,11 +139,6 @@ export function Header() {
                     Request a quote <ArrowRight className="size-5 text-kama-600" />
                   </Link>
                 </li>
-                <li>
-                  <Link href="/book?type=service" className="flex items-center justify-between py-4 text-lg font-medium">
-                    Book a service <ArrowRight className="size-5 text-kama-600" />
-                  </Link>
-                </li>
               </ul>
               <ButtonLink href="/book?type=test_drive" size="lg" className="mt-6 w-full">
                 Book a test drive

@@ -23,7 +23,6 @@ export function ttTimestamp(d = new Date()) {
 const interestFor: Record<Lead["type"], string> = {
   test_drive: "test-drive",
   quote: "buy",
-  service: "buy", // ADF has no service interest — flagged in comments & provider service
 };
 
 const envKey = (id: string) => id.toUpperCase().replace(/-/g, "_");
@@ -49,9 +48,6 @@ export function buildLeadSummary(lead: Lead) {
     ["Quantity", lead.quantity],
     ["Purchase plan", lead.purchasePlan],
     ["Timeframe", lead.timeframe],
-    ["Registration", lead.registration],
-    ["Mileage", lead.mileage],
-    ["Service type", lead.serviceType],
     ["Comments", lead.comments],
     ["Submitted from", lead.sourceUrl],
   ];
@@ -69,14 +65,10 @@ export function buildAdfXml(lead: Lead, leadId: string, now = new Date()) {
 
   const commentParts = [
     `${typeLabel.toUpperCase()} — ${v?.fullName ?? lead.model}`,
-    lead.type === "service" ? "*** SERVICE BOOKING (not a sales lead) ***" : "",
     lead.preferredDate ? `Preferred date: ${lead.preferredDate}${lead.preferredTime ? `, ${lead.preferredTime}` : ""}` : "",
     lead.company ? `Company: ${lead.company}` : "",
     lead.quantity ? `Quantity: ${lead.quantity}` : "",
     lead.purchasePlan ? `Purchase plan: ${lead.purchasePlan}` : "",
-    lead.registration ? `Registration: ${lead.registration}` : "",
-    lead.mileage ? `Mileage: ${lead.mileage}` : "",
-    lead.serviceType ? `Service type: ${lead.serviceType}` : "",
     `Preferred contact: ${lead.contactPref}`,
     `Branch: ${loc.name}`,
     lead.comments ? `Customer comments: ${lead.comments}` : "",
@@ -102,7 +94,7 @@ export function buildAdfXml(lead: Lead, leadId: string, now = new Date()) {
       <year>${esc(year)}</year>
       <make>KAMA</make>
       <model>${esc(v ? `${v.name} ${v.body}` : lead.model)}</model>
-      <trim>${esc(v?.code ?? "")}</trim>${lead.registration ? `\n      <comments>Registration: ${esc(lead.registration)}${lead.mileage ? `; Mileage: ${esc(lead.mileage)}` : ""}</comments>` : ""}
+      <trim>${esc(v?.code ?? "")}</trim>
     </vehicle>
     <customer>
       <contact primarycontact="1">

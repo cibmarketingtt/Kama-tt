@@ -57,9 +57,6 @@ export type Vehicle = {
   family: Family;
   tagline: string;
   intro: string;
-  hero: Photo;
-  /** object-position for the hero photo when it sits on the right half (desktop) */
-  heroPosition: string;
   card: Photo;
   lifestyle?: Photo;
   gallery: Photo[];
@@ -176,8 +173,6 @@ export const vehicles: Vehicle[] = [
     tagline: "The Cargo Commander.",
     intro:
       "Maximum volume for real-world deliveries. A 9.5-foot cargo floor, 1,500 kg payload and wide-opening doors — with the cabin comfort and tech that keep your drivers focused all day.",
-    hero: { src: s7Highway, alt: "White KAMA S7 Panel Van driving on a Trinidad highway" },
-    heroPosition: "35% 50%",
     card: { src: s7Studio, alt: "KAMA S7 Panel Van, front three-quarter view" },
     lifestyle: { src: s7RearOpen, alt: "KAMA S7 Panel Van with 50/50 rear doors open showing the empty cargo bay" },
     gallery: [
@@ -224,8 +219,6 @@ export const vehicles: Vehicle[] = [
     tagline: "Move your people. In comfort.",
     intro:
       "Twelve seats, 3-point seatbelts and air conditioning — and no Heavy-T licence required. The SP7 is built for staff transport, tours, schools and maxi-taxi style routes.",
-    hero: { src: vansLineup, alt: "KAMA S7 Panel Van and SP7 Passenger Van parked by the sea" },
-    heroPosition: "88% 50%",
     card: { src: sp7Studio, alt: "KAMA SP7 Passenger Van, front three-quarter view" },
     lifestyle: { src: sp7Seating, alt: "SP7 passenger cabin with rows of fabric seats" },
     gallery: [
@@ -271,8 +264,6 @@ export const vehicles: Vehicle[] = [
     tagline: "Maximum bed. Maximum business.",
     intro:
       "An 11.5-foot drop-side cargo bed and a 1,500 kg payload make the Single Cab a serious workhorse — for hardware, produce, construction and delivery.",
-    hero: { src: trucksLineup, alt: "KAMA V-Series 3400 Single Cab and Double Cab in front of a warehouse" },
-    heroPosition: "12% 50%",
     card: { src: scStudio, alt: "KAMA V-Series 3400 Single Cab, front three-quarter view" },
     lifestyle: { src: scSide, alt: "V-Series 3400 Single Cab side profile showing long cargo bed" },
     gallery: [
@@ -319,8 +310,6 @@ export const vehicles: Vehicle[] = [
     tagline: "Carries the crew. Hauls the load.",
     intro:
       "Designed to haul heavy equipment in the bed while comfortably accommodating the crew inside. Six seats, four doors and a 1,500 kg payload — a double cab layout that works for people and payload.",
-    hero: { src: dcCoast, alt: "KAMA V-Series 3400 Double Cab loaded with equipment on a coastal road" },
-    heroPosition: "62% 50%",
     card: { src: dcStudio, alt: "KAMA V-Series 3400 Double Cab, front three-quarter view" },
     lifestyle: { src: dcCoast, alt: "Double Cab hauling generators and tool cases along the coast" },
     gallery: [

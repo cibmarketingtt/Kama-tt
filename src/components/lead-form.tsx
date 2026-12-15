@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CalendarDays, CircleCheck, FileText, LoaderCircle, Phone, Wrench } from "lucide-react";
+import { ArrowRight, CalendarDays, CircleCheck, FileText, LoaderCircle, Phone } from "lucide-react";
 import {
   CONTACT_PREFS,
   leadTypeNouns,
@@ -23,7 +23,6 @@ type Errors = Partial<Record<string, string>>;
 const typeMeta: Record<LeadType, { icon: typeof CalendarDays; blurb: string; cta: string }> = {
   test_drive: { icon: CalendarDays, blurb: "Get behind the wheel", cta: "Request my test drive" },
   quote: { icon: FileText, blurb: "Pricing & fleet offers", cta: "Get my quote" },
-  service: { icon: Wrench, blurb: "Maintenance & repairs", cta: "Request a service booking" },
 };
 
 function Field({
@@ -183,7 +182,7 @@ export function LeadForm({
       {!lockType && (
         <fieldset>
           <legend className="label">What can we help with?</legend>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
             {(Object.keys(typeMeta) as LeadType[]).map((t) => {
               const Icon = typeMeta[t].icon;
               const active = t === type;
@@ -210,7 +209,7 @@ export function LeadForm({
 
       {/* 2 — model */}
       <fieldset className={cx(!lockType && "mt-7")} id="model-group" tabIndex={-1}>
-        <legend className="label">{type === "service" ? "Your KAMA model" : "Choose a model"}</legend>
+        <legend className="label">Choose a model</legend>
         <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {vehicles.map((v) => {
             const active = model === v.slug;
@@ -285,7 +284,7 @@ export function LeadForm({
           transition={{ duration: 0.25 }}
           className="mt-7 grid gap-4 sm:grid-cols-2"
         >
-          {(type === "test_drive" || type === "service") && (
+          {type === "test_drive" && (
             <>
               <Field label="Preferred date" name="preferredDate" error={errors.preferredDate}>
                 <input
@@ -323,23 +322,6 @@ export function LeadForm({
               <Field label="When are you looking to buy?" name="timeframe" className="sm:col-span-2">
                 <select id="timeframe" name="timeframe" className="input" defaultValue={TIMEFRAMES[1]}>
                   {TIMEFRAMES.map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </Field>
-            </>
-          )}
-          {type === "service" && (
-            <>
-              <Field label="Registration number" name="registration" optional>
-                <input id="registration" name="registration" className="input" placeholder="e.g. TDJ 1234" />
-              </Field>
-              <Field label="Current mileage (km)" name="mileage" optional>
-                <input id="mileage" name="mileage" inputMode="numeric" className="input" placeholder="e.g. 15,000" />
-              </Field>
-              <Field label="Service needed" name="serviceType" className="sm:col-span-2">
-                <select id="serviceType" name="serviceType" className="input" defaultValue="Scheduled maintenance">
-                  {["Scheduled maintenance", "Oil & filter change", "Brakes", "Air conditioning", "Diagnostics / warning light", "Other (describe below)"].map((t) => (
                     <option key={t}>{t}</option>
                   ))}
                 </select>

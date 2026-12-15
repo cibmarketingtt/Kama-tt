@@ -8,9 +8,9 @@ import { PageHero } from "@/components/ui";
 import { locations } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Book a test drive, quote or service",
+  title: "Book a test drive or request a quote",
   description:
-    "Book a KAMA test drive, request a quote or schedule a service at San Fernando, Port of Spain or Tobago.",
+    "Book a KAMA test drive or request a quote at San Fernando, Port of Spain or Tobago.",
 };
 
 export default function BookPage() {
@@ -22,7 +22,7 @@ export default function BookPage() {
         eyebrow="Bookings"
         title={
           <>
-            Test drives, quotes <span className="text-cyan-accent">& service.</span>
+            Test drives <span className="text-cyan-accent">& quotes.</span>
           </>
         }
         lead="Tell us what you need and where. Your request goes straight to the Southern Sales team at your chosen showroom."

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import heroImg from "@/assets/images/trucks-lineup.jpg";
 import { ModelCard } from "@/components/model-card";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, PageHero } from "@/components/ui";
+import { HeroShowcase } from "@/components/hero-showcase";
+import { ButtonLink } from "@/components/ui";
 import { vehicles } from "@/lib/vehicles";
 
 export const metadata: Metadata = {
@@ -14,23 +14,30 @@ export const metadata: Metadata = {
 export default function ModelsPage() {
   return (
     <>
-      <PageHero
-        image={heroImg}
-        imagePosition="40% 50%"
-        eyebrow="The KAMA range"
-        title={
-          <>
-            The most affordable commercial vehicles <span className="text-cyan-accent">are here.</span>
-          </>
-        }
-        lead="Two vans. Two trucks. One proven 120 hp 1.6L petrol powertrain, factory A/C, Apple CarPlay & Android Auto and a reversing camera — standard on every model."
-      >
-        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <ButtonLink href="#vans" variant="light">Vans</ButtonLink>
-          <ButtonLink href="#trucks" variant="outline-light">Trucks</ButtonLink>
-          <ButtonLink href="/compare" variant="outline-light">Compare all</ButtonLink>
+      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+        <div className="blueprint absolute inset-0 -z-20" />
+        <div className="absolute inset-0 -z-20 bg-[radial-gradient(60%_70%_at_0%_10%,rgba(58,75,214,0.4),transparent_70%),radial-gradient(50%_60%_at_100%_90%,rgba(34,211,238,0.12),transparent_70%)]" />
+        <div className="container-x grid items-center gap-x-12 gap-y-12 pt-28 pb-20 sm:pt-36 lg:grid-cols-12 lg:pt-40 lg:pb-24">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-cyan-accent">The KAMA range</p>
+            <h1 className="font-headline mt-6 text-[2.5rem] leading-[1] text-balance sm:text-6xl lg:text-[min(3.6vw,3.5rem)]">
+              The most affordable commercial vehicles <span className="text-cyan-accent">are here.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+              Two vans. Two trucks. One proven 120 hp 1.6L petrol powertrain, factory A/C, Apple CarPlay &amp; Android Auto and a
+              reversing camera — standard on every model.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <ButtonLink href="#vans" variant="light">Vans</ButtonLink>
+              <ButtonLink href="#trucks" variant="outline-light">Trucks</ButtonLink>
+              <ButtonLink href="/compare" variant="outline-light">Compare all</ButtonLink>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <HeroShowcase />
+          </div>
         </div>
-      </PageHero>
+      </section>
 
       {(["van", "truck"] as const).map((fam) => (
         <section key={fam} id={fam === "van" ? "vans" : "trucks"} className={fam === "truck" ? "bg-mist py-20" : "py-20"}>

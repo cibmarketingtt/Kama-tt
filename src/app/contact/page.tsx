@@ -60,13 +60,13 @@ export default function ContactPage() {
         <div className="container-x mt-16 grid items-start gap-6 md:grid-cols-2">
           <div className="cut relative isolate overflow-hidden bg-navy-950 p-8 text-white sm:p-10">
             <h2 className="font-headline text-3xl">Ready when you are.</h2>
-            <p className="mt-3 text-white/70">Book a test drive, get a fleet quote or schedule a service online in under two minutes.</p>
+            <p className="mt-3 text-white/70">Book a test drive or get a fleet quote online in under two minutes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/book?type=test_drive" variant="light">
                 Book a test drive <ArrowRight className="size-4" />
               </ButtonLink>
-              <ButtonLink href="/book?type=service" variant="outline-light">
-                Book a service
+              <ButtonLink href="/book?type=quote" variant="outline-light">
+                Request a quote
               </ButtonLink>
             </div>
           </div>

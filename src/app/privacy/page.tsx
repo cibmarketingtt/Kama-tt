@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           </p>
           <h2>What we collect</h2>
           <p>
-            When you book a test drive, request a quote or book a service, we collect the details you enter — your name, phone,
+            When you book a test drive or request a quote, we collect the details you enter — your name, phone,
             email, company, preferred showroom, the model you are interested in and any comments.
           </p>
           <h2>How we use it</h2>

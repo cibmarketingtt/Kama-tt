@@ -24,7 +24,6 @@ type Result = { channel: string; ok: boolean; error?: string };
 const envKey = (id: string) => id.toUpperCase().replace(/-/g, "_");
 
 function adfRecipientFor(lead: Lead) {
-  if (lead.type === "service" && process.env.SERVICE_LEADS_EMAIL) return null; // routed to service desk instead
   return process.env[`CDK_ADF_EMAIL_${envKey(lead.location)}`] || process.env.CDK_ADF_EMAIL || null;
 }
 
@@ -79,7 +78,7 @@ export async function deliverLead(lead: Lead, leadId: string, xml: string): Prom
   }
 
   // 2. CDK via HTTP POST
-  if (process.env.CDK_ADF_ENDPOINT && !(lead.type === "service" && process.env.SERVICE_LEADS_EMAIL)) {
+  if (process.env.CDK_ADF_ENDPOINT) {
     try {
       const res = await fetch(process.env.CDK_ADF_ENDPOINT, {
         method: "POST",
@@ -96,13 +95,8 @@ export async function deliverLead(lead: Lead, leadId: string, xml: string): Prom
     }
   }
 
-  // 3. Readable copy for the dealership (and service desk)
-  const notify = [
-    process.env.LEAD_NOTIFY_EMAIL,
-    lead.type === "service" ? process.env.SERVICE_LEADS_EMAIL : undefined,
-  ]
-    .filter(Boolean)
-    .join(",");
+  // 3. Readable copy for the dealership
+  const notify = process.env.LEAD_NOTIFY_EMAIL ?? "";
   if (notify && mail) {
     try {
       await mail.sendMail({

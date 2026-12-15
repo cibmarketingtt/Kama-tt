@@ -63,7 +63,6 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               <li><Link href="/book?type=test_drive" className="text-white/85 hover:text-white">Book a test drive</Link></li>
               <li><Link href="/book?type=quote" className="text-white/85 hover:text-white">Request a quote</Link></li>
-              <li><Link href="/book?type=service" className="text-white/85 hover:text-white">Book a service</Link></li>
               <li><a href="/brochures/KAMA-S7-SP7-Spec-Sheet.pdf" className="text-white/85 hover:text-white">Van spec sheet (PDF)</a></li>
               <li><a href="/brochures/KAMA-V-Series-3400-Spec-Sheet.pdf" className="text-white/85 hover:text-white">Truck spec sheet (PDF)</a></li>
             </ul>

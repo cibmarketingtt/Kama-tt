@@ -14,8 +14,7 @@ import {
 } from "lucide-react";
 import heroImg from "@/assets/images/s7-trinidad-highway.jpg";
 import cargoImg from "@/assets/images/s7-rear-doors-open.jpg";
-import steeringImg from "@/assets/images/steering-wheel.jpg";
-import seatingImg from "@/assets/images/sp7-seating.jpg";
+import seatingImg from "@/assets/images/sp7-seat-rows.jpg";
 import coastImg from "@/assets/images/v3400-double-cab-coast.jpg";
 import vansImg from "@/assets/images/vans-lineup.jpg";
 import trucksImg from "@/assets/images/trucks-lineup.jpg";
@@ -30,12 +29,17 @@ import {
 } from "@/components/ui";
 import { locations, mapsUrl } from "@/lib/site";
 
+// Brand marks: Apple logo and Android Auto logo (paths from Simple Icons, CC0).
+const appleLogo =
+  "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
+const androidAutoLogo =
+  "M12 0c-.6 0-1.11.32-1.39.8L.48 18.4a1.6 1.6 0 0 0 1.39 2.4h2l7.7-13.58.43-.77 8.13 14.35h2a1.6 1.6 0 0 0 1.39-2.4L13.39.8A1.6 1.6 0 0 0 12 0zm0 7.47l-9.07 16 .54.53L12 20.8l8.53 3.2.54-.53z";
+
 export default function Home() {
   return (
     <>
       <Hero />
       <Range />
-      <Marquee />
       <BuiltForBusiness />
       <CrewBanner />
       <WhyKama />
@@ -49,7 +53,7 @@ function Hero() {
     <>
       <section className="relative isolate flex flex-col overflow-hidden bg-navy-950 text-white lg:min-h-[100svh]">
         {/* Photo: stacked on top on mobile, full-bleed behind the slanted panel on desktop */}
-        <div className="relative -z-30 h-[46svh] min-h-[300px] overflow-hidden lg:absolute lg:inset-0 lg:left-[30%] lg:h-auto">
+        <div className="relative -z-30 aspect-[3/2] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:left-[30%] lg:aspect-auto">
           <Image
             src={heroImg}
             alt="KAMA S7 Panel Van driving on a highway in Trinidad"
@@ -58,22 +62,17 @@ function Hero() {
             quality={90}
             placeholder="blur"
             sizes="(min-width: 1024px) 70vw, 100vw"
-            className="animate-kenburns object-cover object-[62%_center]"
+            className="object-cover object-[50%_center] lg:animate-kenburns lg:object-[62%_center]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.7)_0%,transparent_30%,transparent_60%,var(--color-navy-950)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(11,13,46,0.55)_0%,transparent_25%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.65)_0%,transparent_26%,transparent_86%,var(--color-navy-950)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(11,13,46,0.55)_0%,transparent_25%)]" />
         </div>
 
         {/* Slanted navy panel with a double brand stripe on its edge (desktop) */}
         <SlantPanel />
 
-        <div className="container-x relative flex flex-1 flex-col justify-center pt-2 pb-24 lg:pt-36 lg:pb-36">
+        <div className="container-x relative flex flex-1 flex-col justify-center pt-8 pb-24 lg:pt-36 lg:pb-36">
           <Reveal>
-            <p className="eyebrow text-cyan-accent">
-              Commercial vehicles · Trinidad & Tobago
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-6 max-w-[11ch] text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:max-w-none lg:text-[min(4.15vw,4.25rem)]">
+            <h1 className="max-w-[11ch] text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:max-w-none lg:text-[min(4.15vw,4.25rem)]">
               <span className="font-headline block">Your customers</span>
               <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 pt-1 pb-2 sm:px-5">
                 <span className="inline-block skew-x-12">Depend on you.</span>
@@ -158,36 +157,6 @@ function Range() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function Marquee() {
-  const words = [
-    "Crew in",
-    "Load up",
-    "Move out",
-    "Maximum volume",
-    "Real-world deliveries",
-    "Built for real work",
-  ];
-  const row = [...words, ...words];
-  return (
-    <div
-      className="relative overflow-hidden bg-kama-600 py-5 text-white"
-      aria-hidden
-    >
-      <div className="flex w-max animate-marquee items-center gap-8">
-        {[...row, ...row].map((w, i) => (
-          <span
-            key={i}
-            className="font-badge flex items-center gap-8 text-2xl whitespace-nowrap sm:text-[2rem]"
-          >
-            {w}
-            <Slashes className="h-5 w-auto text-cyan-accent" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -289,20 +258,35 @@ function BuiltForBusiness() {
             </ul>
           </Reveal>
 
-          <Reveal className="cut relative isolate min-h-[300px] overflow-hidden text-white lg:col-span-4">
-            <Image
-              src={steeringImg}
-              alt="KAMA steering wheel and instrument cluster"
-              fill
-              placeholder="blur"
-              sizes="(min-width:1024px) 33vw, 100vw"
-              className="-z-10 object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.92)_0%,rgba(11,13,46,0.3)_50%,rgba(11,13,46,0.1)_100%)]" />
-            <div className="flex h-full flex-col justify-end p-7">
-              <p className="font-cond text-xs text-cyan-accent">Every model</p>
-              <p className="font-headline mt-2 text-2xl">
-                Apple CarPlay & Android Auto
+          <Reveal className="cut relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden bg-white p-7 lg:col-span-4">
+            <div className="blueprint-light absolute inset-0 -z-10" />
+            <p className="font-cond text-xs text-kama-600">Every model</p>
+            <ul className="my-7 grid gap-3.5" aria-label="Works with Apple CarPlay and Android Auto">
+              <li className="flex items-center gap-4">
+                <span className="cut-sm grid size-14 shrink-0 place-items-center bg-black text-white">
+                  <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden>
+                    <path d={appleLogo} />
+                  </svg>
+                </span>
+                <span className="text-[1.65rem] leading-none font-semibold tracking-tight text-black">
+                  CarPlay
+                </span>
+              </li>
+              <li className="flex items-center gap-4">
+                <span className="cut-sm grid size-14 shrink-0 place-items-center bg-[#3DDC84] text-navy-950">
+                  <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden>
+                    <path d={androidAutoLogo} />
+                  </svg>
+                </span>
+                <span className="text-[1.65rem] leading-none font-semibold tracking-tight text-[#202124]">
+                  Android Auto
+                </span>
+              </li>
+            </ul>
+            <div>
+              <p className="font-headline text-2xl text-navy-950">Your phone, on the dash.</p>
+              <p className="mt-1.5 text-sm text-muted">
+                Maps, calls and music on the MP5 touchscreen, with Apple CarPlay and Android Auto.
               </p>
             </div>
           </Reveal>
@@ -331,13 +315,13 @@ function BuiltForBusiness() {
           >
             <Image
               src={seatingImg}
-              alt="SP7 passenger seating"
+              alt="Rows of passenger seats inside the SP7 Passenger Van"
               fill
               placeholder="blur"
               sizes="(min-width:1024px) 33vw, 100vw"
-              className="-z-10 object-cover object-[center_70%]"
+              className="-z-10 object-cover object-[center_40%]"
             />
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.92)_0%,rgba(11,13,46,0.3)_50%,rgba(11,13,46,0.1)_100%)]" />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.9)_0%,rgba(11,13,46,0.35)_32%,transparent_55%)]" />
             <div className="flex h-full flex-col justify-end p-7">
               <p className="font-cond text-xs text-cyan-accent">
                 SP7 Passenger Van
@@ -456,30 +440,26 @@ function WhyKama() {
             },
           ].map((t, i) => (
             <Reveal key={t.label} delay={i * 0.08}>
-              <Link
-                href={t.href}
-                className="group cut relative block aspect-[16/9] overflow-hidden bg-mist"
-              >
-                <Image
-                  src={t.img}
-                  alt={t.alt}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width:768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,46,0.85)_0%,transparent_45%)]" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white sm:p-8">
-                  <div>
-                    <p className="font-badge text-3xl sm:text-4xl">{t.label}</p>
-                    <p className="font-cond mt-1 text-xs text-white/70">
-                      {t.sub}
-                    </p>
-                  </div>
-                  <span className="cut-tr grid size-11 place-items-center bg-white text-navy-950 transition-colors group-hover:bg-kama-600 group-hover:text-white">
+              <Link href={t.href} className="group cut relative block bg-navy-950 text-white">
+                <span className="relative block aspect-[5/2] overflow-hidden bg-mist">
+                  <Image
+                    src={t.img}
+                    alt={t.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width:768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]"
+                  />
+                </span>
+                <span className="flex items-center justify-between gap-4 p-5 sm:px-7 sm:py-6">
+                  <span>
+                    <span className="font-badge block text-3xl sm:text-4xl">{t.label}</span>
+                    <span className="font-cond mt-1 block text-xs text-white/70">{t.sub}</span>
+                  </span>
+                  <span className="cut-tr grid size-11 shrink-0 place-items-center bg-white text-navy-950 transition-colors group-hover:bg-kama-600 group-hover:text-white">
                     <ArrowUpRight className="size-5" />
                   </span>
-                </div>
+                </span>
               </Link>
             </Reveal>
           ))}

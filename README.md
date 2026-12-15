@@ -30,7 +30,7 @@ npm run build && npm start
 | `/models` | Vans and trucks |
 | `/models/[slug]` | Model page: highlights, dimensions, gallery and lightbox, specs (ft/metric), features, test-drive form |
 | `/compare` | All four models side by side |
-| `/book?type=test_drive\|quote\|service&model=<slug>` | Bookings (deep-linkable, pre-filled) |
+| `/book?type=test_drive\|quote&model=<slug>` | Bookings (deep-linkable, pre-filled) |
 | `/contact` | Three showrooms, maps, socials |
 | `/privacy` | Privacy notice (**have legal review before launch**) |
 
@@ -51,8 +51,7 @@ ingests. Delivery is configured entirely with environment variables (see `.env.e
 1. **CDK ADF email:** set `CDK_ADF_EMAIL` and the SMTP settings. Per-branch overrides are supported.
 2. **CDK HTTP endpoint:** set `CDK_ADF_ENDPOINT` (and `CDK_ADF_AUTH` if needed).
 3. **Sales inbox copy:** `LEAD_NOTIFY_EMAIL` (formatted HTML with the XML attached).
-4. **Service bookings:** route them to `SERVICE_LEADS_EMAIL` instead of CDK sales.
-5. **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
+4. **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
 
 ADF mapping: `interest="test-drive"` for test drives and `"buy"` for quotes. The model goes in
 `<model>` and the factory code in `<trim>`. The customer's date, company, quantity, branch and

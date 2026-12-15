@@ -1,19 +1,17 @@
 import { z } from "zod";
 
-export const LEAD_TYPES = ["test_drive", "quote", "service"] as const;
+export const LEAD_TYPES = ["test_drive", "quote"] as const;
 export type LeadType = (typeof LEAD_TYPES)[number];
 
 export const leadTypeLabels: Record<LeadType, string> = {
   test_drive: "Test drive",
   quote: "Request a quote",
-  service: "Book a service",
 };
 
 /** Phrasing for customer-facing messages, e.g. "your test drive request". */
 export const leadTypeNouns: Record<LeadType, string> = {
   test_drive: "test drive request",
   quote: "quote request",
-  service: "service booking request",
 };
 
 export const TIME_SLOTS = ["Morning (8am – 12pm)", "Afternoon (12pm – 4pm)", "Any time"] as const;
@@ -39,9 +37,6 @@ export const leadSchema = z
     quantity: z.coerce.number().int().min(1).max(500).optional(),
     purchasePlan: z.string().max(60).optional().default(""),
     timeframe: z.string().max(60).optional().default(""),
-    registration: z.string().trim().max(20).optional().default(""),
-    mileage: z.string().trim().max(20).optional().default(""),
-    serviceType: z.string().trim().max(80).optional().default(""),
     comments: z.string().trim().max(2000).optional().default(""),
     consent: z.literal(true, { message: "Please agree so we can contact you" }),
     // anti-spam
@@ -50,7 +45,7 @@ export const leadSchema = z
     sourceUrl: z.string().max(300).optional().default(""),
   })
   .superRefine((v, ctx) => {
-    if ((v.type === "test_drive" || v.type === "service") && !v.preferredDate) {
+    if (v.type === "test_drive" && !v.preferredDate) {
       ctx.addIssue({ code: "custom", path: ["preferredDate"], message: "Please choose a preferred date" });
     }
   });

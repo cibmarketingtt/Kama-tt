@@ -9,7 +9,7 @@ import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
 import { SpecTable } from "@/components/spec-table";
 import { UseCases } from "@/components/use-cases";
-import { ButtonLink, SectionHeading, SlantPanel, SpecStrip, cx } from "@/components/ui";
+import { ButtonLink, SectionHeading, SpecStrip, cx } from "@/components/ui";
 import { fmt, formatPrice, getVehicle, mmToFt, powertrain, vehicles } from "@/lib/vehicles";
 
 export function generateStaticParams() {
@@ -69,56 +69,61 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex flex-col overflow-hidden bg-navy-950 text-white lg:min-h-[88svh]">
-        <div className="relative -z-30 h-[42svh] min-h-[280px] overflow-hidden lg:absolute lg:inset-0 lg:left-[32%] lg:h-auto">
-          <Image
-            src={v.hero.src}
-            alt={v.hero.alt}
-            fill
-            priority
-            quality={90}
-            placeholder="blur"
-            sizes="(min-width: 1024px) 68vw, 100vw"
-            style={{ objectPosition: v.heroPosition }}
-            className="animate-kenburns object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.7)_0%,transparent_30%,transparent_60%,var(--color-navy-950)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(11,13,46,0.55)_0%,transparent_25%)]" />
-        </div>
-        <SlantPanel className="w-[54%]" />
+      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+        <div className="blueprint absolute inset-0 -z-20" />
+        <div className="absolute inset-0 -z-20 bg-[radial-gradient(60%_70%_at_0%_10%,rgba(58,75,214,0.4),transparent_70%),radial-gradient(50%_60%_at_100%_90%,rgba(34,211,238,0.12),transparent_70%)]" />
+        <div className="container-x grid items-center gap-x-12 gap-y-10 pt-24 pb-28 sm:pt-28 lg:grid-cols-12 lg:pt-40 lg:pb-32">
+          <Reveal className="relative lg:order-last lg:col-span-7">
+            <div aria-hidden className="cut-lg absolute inset-0 translate-x-3 translate-y-3 bg-kama-600 sm:translate-x-4 sm:translate-y-4" />
+            <div aria-hidden className="cut-lg absolute inset-0 translate-x-1.5 translate-y-1.5 bg-cyan-accent sm:translate-x-2 sm:translate-y-2" />
+            <div className="cut-lg relative aspect-[16/10] overflow-hidden bg-navy-900">
+              <Image
+                src={v.card.src}
+                alt={v.card.alt}
+                fill
+                priority
+                quality={90}
+                placeholder="blur"
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
 
-        <div className="container-x relative flex flex-1 flex-col justify-center pt-2 pb-24 lg:pt-36 lg:pb-32">
-          <Reveal>
-            <p className="eyebrow text-cyan-accent">
-              {v.family === "van" ? "KAMA Vans" : "KAMA Trucks"} · {v.code}
-            </p>
-            <h1 className="mt-6 leading-[0.88]">
-              <span
-                className={cx(
-                  "font-badge block",
-                  longName ? "text-[2.6rem] sm:text-6xl lg:text-[min(4.4vw,4.5rem)]" : "text-7xl sm:text-8xl lg:text-[min(8vw,8.5rem)]",
-                )}
-              >
-                {v.name.replace("-", "‑")}
-              </span>
-              <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 py-1.5 text-2xl sm:px-4 sm:text-[2.1rem]">
-                <span className="inline-block skew-x-12">{v.body}</span>
-              </span>
-            </h1>
-            <p className="mt-7 max-w-md text-lg text-white/75 sm:text-xl">{v.tagline}</p>
-            <p className="mt-7 border-l-2 border-cyan-accent pl-4">
-              <span className="font-cond block text-xs text-cyan-accent">{v.priceFrom ? "Starting from" : "Price"}</span>
-              <span className="font-headline mt-1 block text-3xl sm:text-4xl">{formatPrice(v)}</span>
-              {v.priceNote && <span className="mt-1 block text-sm text-white/60">{v.priceNote}</span>}
-            </p>
-          </Reveal>
-          <Reveal delay={0.12} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <ButtonLink href={`/book?type=test_drive&model=${v.slug}`} size="lg">
-              Book a test drive <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
-            </ButtonLink>
-            <ButtonLink href={`/book?type=quote&model=${v.slug}`} size="lg" variant="outline-light">
-              Request a quote
-            </ButtonLink>
-          </Reveal>
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p className="eyebrow text-cyan-accent">
+                {v.family === "van" ? "KAMA Vans" : "KAMA Trucks"} · {v.code}
+              </p>
+              <h1 className="mt-6 leading-[0.88]">
+                <span
+                  className={cx(
+                    "font-badge block",
+                    longName ? "text-[2.6rem] sm:text-6xl lg:text-[min(3.5vw,3.4rem)]" : "text-7xl sm:text-8xl lg:text-[min(7.5vw,8rem)]",
+                  )}
+                >
+                  {v.name.replace("-", "‑")}
+                </span>
+                <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 py-1.5 text-2xl sm:px-4 sm:text-[2.1rem]">
+                  <span className="inline-block skew-x-12">{v.body}</span>
+                </span>
+              </h1>
+              <p className="mt-7 max-w-md text-lg text-white/75 sm:text-xl">{v.tagline}</p>
+              <p className="mt-7 border-l-2 border-cyan-accent pl-4">
+                <span className="font-cond block text-xs text-cyan-accent">{v.priceFrom ? "Starting from" : "Price"}</span>
+                <span className="font-headline mt-1 block text-3xl sm:text-4xl">{formatPrice(v)}</span>
+                {v.priceNote && <span className="mt-1 block text-sm text-white/60">{v.priceNote}</span>}
+              </p>
+            </Reveal>
+            <Reveal delay={0.12} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <ButtonLink href={`/book?type=test_drive&model=${v.slug}`} size="lg">
+                Book a test drive <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
+              </ButtonLink>
+              <ButtonLink href={`/book?type=quote&model=${v.slug}`} size="lg" variant="outline-light">
+                Request a quote
+              </ButtonLink>
+            </Reveal>
+          </div>
         </div>
       </section>
 

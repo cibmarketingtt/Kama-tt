@@ -158,7 +158,7 @@ export function Lineup() {
         aria-labelledby={`lineup-tab-${v.slug}`}
         className="min-w-0 lg:col-span-8"
       >
-        <div className="cut-lg relative aspect-[4/3] overflow-hidden bg-navy-950 sm:aspect-[16/10]">
+        <div className="cut-lg relative aspect-[16/10] overflow-hidden bg-navy-950">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.div
               key={v.slug}
@@ -179,8 +179,8 @@ export function Lineup() {
               />
             </motion.div>
           </AnimatePresence>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,46,0.9)_0%,rgba(11,13,46,0.45)_30%,transparent_55%),linear-gradient(to_right,rgba(11,13,46,0.55)_0%,transparent_45%)]" />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-8">
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.8)_0%,rgba(11,13,46,0.35)_22%,transparent_40%)]" />
+          <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 text-white sm:p-7">
             <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={v.slug}
@@ -193,17 +193,17 @@ export function Lineup() {
                   {v.tagline}
                 </p>
                 <p className="mt-2 leading-[0.9]">
-                  <span className="font-badge block text-5xl sm:text-7xl">
+                  <span className="font-badge block text-3xl sm:text-6xl">
                     {v.name.replace("-", "‑")}
                   </span>
-                  <span className="font-badge mt-1 inline-block -skew-x-12 bg-kama-600 px-2.5 py-1 text-base sm:text-xl">
+                  <span className="font-badge mt-1 inline-block -skew-x-12 bg-kama-600 px-2 py-0.5 text-xs sm:px-2.5 sm:py-1 sm:text-lg">
                     <span className="inline-block skew-x-12">{v.body}</span>
                   </span>
                 </p>
               </motion.div>
             </AnimatePresence>
             {!v.heavyT && (
-              <span className="font-cond hidden shrink-0 bg-cyan-accent px-3 py-1.5 text-xs text-navy-950 sm:block">
+              <span className="font-cond absolute right-5 bottom-5 hidden bg-cyan-accent px-3 py-1.5 text-xs text-navy-950 sm:right-7 sm:bottom-7 sm:block">
                 No Heavy-T licence
               </span>
             )}
