@@ -122,7 +122,7 @@ function Hero() {
               items={[
                 { k: "1.6L petrol engine", v: "120", u: "hp" },
                 { k: "Payload capacity", v: "1,500", u: "kg" },
-                { k: "Seats in the SP7", v: "Up to 14" },
+                { k: "Seats in the SP7", v: "12" },
                 { k: "Fuel economy", v: "12.1", u: "km/L" },
               ]}
             />
@@ -343,7 +343,7 @@ function BuiltForBusiness() {
                 SP7 Passenger Van
               </p>
               <p className="font-headline mt-2 text-2xl">
-                14 seats. No Heavy-T.
+                12 seats. No Heavy-T.
               </p>
             </div>
           </Reveal>

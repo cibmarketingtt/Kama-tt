@@ -38,7 +38,7 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: "Capacity",
     rows: [
-      { label: "Seating capacity", get: (v) => v.seats, best: (v) => v.seats === 14 },
+      { label: "Seating capacity", get: (v) => v.seats, best: (v) => v.seats === Math.max(...vehicles.map((x) => x.seats)) },
       { label: "Seat layout", get: (v) => v.seatLayout },
       { label: "Payload", get: (v) => `${fmt(v.payloadKg)} kg`, best: (v) => v.payloadKg === 1500 },
       { label: "Cargo area (L × W × H)", get: (v) => (v.cargoFt ? `${v.cargoFt} ft` : "—") },

@@ -8,7 +8,7 @@ export const site = {
   distributor: "Southern Sales & Service Company Limited",
   tagline: "Reliable & affordable commercial vehicles for every need.",
   description:
-    "KAMA commercial vans and trucks in Trinidad & Tobago — S7 Panel Van, SP7 14-seat Passenger Van and V-Series 3400 Single & Double Cab. Distributed by Southern Sales & Service Company Limited. Book a test drive today.",
+    "KAMA commercial vans and trucks in Trinidad & Tobago — S7 Panel Van, SP7 12-seat Passenger Van and V-Series 3400 Single & Double Cab. Distributed by Southern Sales & Service Company Limited. Book a test drive today.",
   socials: {
     instagram: { handle: "@kamamotorstt", href: "https://www.instagram.com/kamamotorstt" },
     tiktok: { handle: "@kamamotorstt", href: "https://www.tiktok.com/@kamamotorstt" },

@@ -8,7 +8,7 @@ import { vehicles } from "@/lib/vehicles";
 export const metadata: Metadata = {
   title: "Models — Vans & Trucks",
   description:
-    "Explore the KAMA range in Trinidad & Tobago: S7 Panel Van, SP7 14-seat Passenger Van, V-Series 3400 Single Cab and Double Cab trucks.",
+    "Explore the KAMA range in Trinidad & Tobago: S7 Panel Van, SP7 12-seat Passenger Van, V-Series 3400 Single Cab and Double Cab trucks.",
 };
 
 export default function ModelsPage() {
