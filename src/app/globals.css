@@ -16,21 +16,30 @@
   --color-navy-900: #14165e;
   --color-navy-950: #0b0d2e;
   --color-cyan-accent: #2ec5f5;
-  --color-mist: #f4f5fb;
-  --color-line: #e3e5f2;
+  --color-mist: #f1f2f8;
+  --color-line: #dfe1ee;
   --color-ink: #0b0d2e;
-  --color-muted: #5b5f86;
+  --color-muted: #555a80;
 
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  /* One superfamily: Archivo for text, its expanded cut for display, its condensed cut for labels. */
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Tight, engineered corners instead of soft app-style rounding. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-kenburns: kenburns 22s ease-out both;
-  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee: marquee 50s linear infinite;
 
   @keyframes kenburns {
-    from { transform: scale(1.12); }
+    from { transform: scale(1.1); }
     to { transform: scale(1); }
   }
   @keyframes fadein {
@@ -50,7 +59,9 @@
   }
   body {
     @apply bg-white font-sans text-ink antialiased;
+    font-stretch: 100%;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01";
   }
   ::selection {
     @apply bg-kama-600 text-white;
@@ -59,7 +70,7 @@
     @apply outline-2 outline-offset-2 outline-kama-500;
   }
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 8rem;
   }
 }
 
@@ -75,32 +86,101 @@
   }
   .font-headline {
     font-family: var(--font-display);
-    font-stretch: 112%;
+    font-stretch: 115%;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
+  /* Condensed caps for labels, data and buttons — the spec-sheet voice. */
+  .font-cond {
+    font-stretch: 72%;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Section label: the three KAMA "slashes" followed by condensed caps. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-kama-600 uppercase;
+    @apply inline-flex items-center gap-3 text-[13px] text-kama-600;
+    font-stretch: 72%;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-6 bg-current;
+    width: 22px;
+    height: 11px;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(
+      20% 0, 36% 0, 16% 100%, 0 100%,
+      20% 0, 20% 0,
+      52% 0, 68% 0, 48% 100%, 32% 100%, 52% 0,
+      84% 0, 100% 0, 80% 100%, 64% 100%, 84% 0
+    );
   }
+
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
   }
+
+  /* Signature chamfer: two opposite corners cut on the logo's diagonal. */
+  .cut {
+    --cut: 22px;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+  .cut-sm {
+    --cut: 12px;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+  .cut-tr {
+    --cut: 12px;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .cut-lg {
+    --cut: clamp(28px, 4vw, 56px);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+
+  /* Flat panels (no drop shadows): white on mist, mist on white. */
   .card-surface {
-    @apply rounded-3xl border border-line bg-white shadow-[0_1px_0_rgba(11,13,46,0.04),0_12px_40px_-18px_rgba(29,30,135,0.25)];
+    @apply border border-line bg-white;
   }
+  .panel {
+    @apply bg-mist;
+  }
+
   .input {
-    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-[inset_0_1px_2px_rgba(11,13,46,0.04)] transition outline-none placeholder:text-muted/60 focus:border-kama-500 focus:ring-4 focus:ring-kama-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10;
+    @apply block w-full rounded-sm border border-line bg-white px-4 py-3 text-[15px] text-ink transition outline-none placeholder:text-muted/60 focus:border-kama-500 focus:ring-4 focus:ring-kama-500/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10;
   }
   .label {
-    @apply mb-1.5 block text-[13px] font-medium text-ink/80;
+    @apply mb-2 block text-xs text-ink/70;
+    font-stretch: 72%;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Engineering grid used behind technical sections. */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .blueprint-light {
+    background-image:
+      linear-gradient(to right, rgba(11, 13, 46, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 13, 46, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
   .grain {
     background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
     background-size: 3px 3px;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
   }
 }
 

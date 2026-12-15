@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { KamaLogo, SouthernSalesLogo } from "./logos";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "./icons";
+import { Slashes } from "./ui";
 import { locations, mapsUrl, site } from "@/lib/site";
 import { vehicles } from "@/lib/vehicles";
 
@@ -13,7 +14,9 @@ export function Footer() {
   ];
   return (
     <footer className="relative isolate overflow-hidden bg-navy-950 text-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgba(58,75,214,0.35),transparent_60%)]" />
+      <div className="blueprint absolute inset-0 -z-10" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgba(58,75,214,0.3),transparent_60%)]" />
+      <div className="h-2 bg-[linear-gradient(to_right,var(--color-kama-600)_0%,var(--color-kama-600)_70%,var(--color-cyan-accent)_70%)]" />
       <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
           <KamaLogo className="h-9 w-auto text-white" />
@@ -28,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${name}: ${handle}`}
-                className="grid size-11 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-white hover:bg-white hover:text-navy-950"
+                className="grid size-11 place-items-center border border-white/15 text-white/80 transition hover:border-white hover:bg-white hover:text-navy-950"
               >
                 <Icon className="size-5" />
               </a>
@@ -39,7 +42,7 @@ export function Footer() {
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-white/50 uppercase">Models</h3>
+            <h3 className="font-cond text-xs text-cyan-accent">Models</h3>
             <ul className="mt-4 space-y-3">
               {vehicles.map((v) => (
                 <li key={v.slug}>
@@ -56,7 +59,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="text-sm font-semibold tracking-wider text-white/50 uppercase">Owners & buyers</h3>
+            <h3 className="font-cond text-xs text-cyan-accent">Owners & buyers</h3>
             <ul className="mt-4 space-y-3">
               <li><Link href="/book?type=test_drive" className="text-white/85 hover:text-white">Book a test drive</Link></li>
               <li><Link href="/book?type=quote" className="text-white/85 hover:text-white">Request a quote</Link></li>
@@ -66,7 +69,7 @@ export function Footer() {
             </ul>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-sm font-semibold tracking-wider text-white/50 uppercase">Showrooms</h3>
+            <h3 className="font-cond text-xs text-cyan-accent">Showrooms</h3>
             <ul className="mt-4 space-y-5">
               {locations.map((l) => (
                 <li key={l.id} className="text-sm">
@@ -84,10 +87,15 @@ export function Footer() {
         </div>
       </div>
 
+      <div aria-hidden className="container-x flex items-end justify-between gap-6 overflow-hidden">
+        <KamaLogo className="-mb-[2.2%] h-auto w-[78%] text-white/[0.06]" />
+        <Slashes className="mb-3 h-[min(7vw,96px)] w-auto text-kama-600" />
+      </div>
+
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <span className="text-xs tracking-wider text-white/45 uppercase">Distributed by</span>
+            <span className="font-cond text-xs text-white/45">Distributed by</span>
             <SouthernSalesLogo className="h-8 w-auto text-white" />
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45">

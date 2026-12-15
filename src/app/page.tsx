@@ -1,6 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Fuel, MapPin, Phone, ShieldCheck, Snowflake, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Camera,
+  Fuel,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Snowflake,
+  SquareParking,
+  Wrench,
+} from "lucide-react";
 import heroImg from "@/assets/images/s7-trinidad-highway.jpg";
 import cargoImg from "@/assets/images/s7-rear-doors-open.jpg";
 import steeringImg from "@/assets/images/steering-wheel.jpg";
@@ -8,11 +19,16 @@ import seatingImg from "@/assets/images/sp7-seating.jpg";
 import coastImg from "@/assets/images/v3400-double-cab-coast.jpg";
 import vansImg from "@/assets/images/vans-lineup.jpg";
 import trucksImg from "@/assets/images/trucks-lineup.jpg";
-import { ModelCard } from "@/components/model-card";
+import { Lineup } from "@/components/lineup";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, SectionHeading } from "@/components/ui";
+import {
+  ButtonLink,
+  SectionHeading,
+  SlantPanel,
+  Slashes,
+  SpecStrip,
+} from "@/components/ui";
 import { locations, mapsUrl } from "@/lib/site";
-import { vehicles } from "@/lib/vehicles";
 
 export default function Home() {
   return (
@@ -29,16 +45,11 @@ export default function Home() {
 }
 
 function Hero() {
-  const stats = [
-    { v: "120 hp", k: "1.6L petrol engine" },
-    { v: "1,500 kg", k: "Payload capacity" },
-    { v: "Up to 14", k: "Seats (SP7)" },
-    { v: "12.1 km/L", k: "Fuel economy" },
-  ];
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-navy-950 text-white">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_0%_30%,rgba(58,75,214,0.45),transparent_70%)]">
-        <div className="absolute inset-0 overflow-hidden lg:left-[34%]">
+    <>
+      <section className="relative isolate flex flex-col overflow-hidden bg-navy-950 text-white lg:min-h-[100svh]">
+        {/* Photo: stacked on top on mobile, full-bleed behind the slanted panel on desktop */}
+        <div className="relative -z-30 h-[46svh] min-h-[300px] overflow-hidden lg:absolute lg:inset-0 lg:left-[30%] lg:h-auto">
           <Image
             src={heroImg}
             alt="KAMA S7 Panel Van driving on a highway in Trinidad"
@@ -46,121 +57,133 @@ function Hero() {
             priority
             quality={90}
             placeholder="blur"
-            sizes="(min-width: 1024px) 66vw, 100vw"
-            className="animate-kenburns object-cover object-[60%_center] lg:object-[30%_center]"
+            sizes="(min-width: 1024px) 70vw, 100vw"
+            className="animate-kenburns object-cover object-[62%_center]"
           />
-          <div className="absolute inset-0 bg-navy-950/60 lg:bg-transparent lg:bg-[linear-gradient(to_right,var(--color-navy-950)_0%,rgba(11,13,46,0.55)_16%,transparent_42%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,13,46,0.7)_0%,transparent_30%,transparent_60%,var(--color-navy-950)_100%)] lg:bg-[linear-gradient(to_bottom,rgba(11,13,46,0.55)_0%,transparent_25%)]" />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-navy-950)_0%,rgba(11,13,46,0.55)_22%,transparent_45%,transparent_80%,rgba(11,13,46,0.55)_100%)]" />
-      </div>
 
-      <div className="container-x flex flex-1 flex-col justify-center pt-32 pb-10">
-        <Reveal>
-          <p className="eyebrow text-cyan-accent">Commercial vehicles · Trinidad & Tobago</p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1 className="font-headline mt-6 text-[2.6rem] leading-[0.98] uppercase sm:text-7xl lg:text-[5.5rem]">
-            Your customers
-            <br />
-            <span className="mt-2 inline-block bg-white px-3 pb-1 text-transparent sm:px-4">
-              <span className="bg-gradient-to-r from-navy-800 via-kama-600 to-cyan-accent bg-clip-text">Depend on you.</span>
-            </span>
-          </h1>
-        </Reveal>
-        <Reveal delay={0.16}>
-          <p className="font-headline mt-6 text-2xl uppercase sm:text-4xl">
-            You can depend on KAMA<span className="text-cyan-accent">.</span>
-          </p>
-          <p className="mt-5 max-w-xl text-base text-white/75 sm:text-lg">
-            Reliable & affordable vans and trucks — built to work as hard as you do, backed by Southern Sales across Trinidad
-            and Tobago.
-          </p>
-        </Reveal>
-        <Reveal delay={0.24} className="mt-9 flex flex-wrap gap-3">
-          <ButtonLink href="/models" size="lg">
-            Explore the range <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
-          </ButtonLink>
-          <ButtonLink href="/book?type=test_drive" size="lg" variant="outline-light">
-            Book a test drive
-          </ButtonLink>
-        </Reveal>
-      </div>
+        {/* Slanted navy panel with a double brand stripe on its edge (desktop) */}
+        <SlantPanel />
 
-      <div className="container-x pb-8">
-        <Reveal delay={0.32}>
-          <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-white/15 bg-white/[0.07] backdrop-blur-xl md:grid-cols-4">
-            {stats.map((s, i) => (
-              <div
-                key={s.k}
-                className={`px-5 py-5 sm:px-7 sm:py-6 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-white/10`}
-              >
-                <dt className="sr-only">{s.k}</dt>
-                <dd>
-                  <span className="font-headline block text-2xl sm:text-3xl">{s.v}</span>
-                  <span className="mt-1 block text-xs text-white/60 sm:text-sm">{s.k}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="container-x relative flex flex-1 flex-col justify-center pt-2 pb-24 lg:pt-36 lg:pb-36">
+          <Reveal>
+            <p className="eyebrow text-cyan-accent">
+              Commercial vehicles · Trinidad & Tobago
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="mt-6 max-w-[11ch] text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:max-w-none lg:text-[min(4.15vw,4.25rem)]">
+              <span className="font-headline block">Your customers</span>
+              <span className="font-badge mt-3 inline-block -skew-x-12 bg-kama-600 px-3 pt-1 pb-2 sm:px-5">
+                <span className="inline-block skew-x-12">Depend on you.</span>
+              </span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="font-headline mt-7 text-xl uppercase sm:text-3xl">
+              You can depend on KAMA<span className="text-cyan-accent">.</span>
+            </p>
+            <p className="mt-4 max-w-md text-base text-white/70 sm:text-lg">
+              Reliable, affordable vans and trucks — built to work as hard as
+              you do, and backed by Southern Sales across Trinidad and Tobago.
+            </p>
+          </Reveal>
+          <Reveal
+            delay={0.24}
+            className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3"
+          >
+            <ButtonLink href="/models" size="lg">
+              Explore the range{" "}
+              <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
+            </ButtonLink>
+            <ButtonLink
+              href="/book?type=test_drive"
+              size="lg"
+              variant="outline-light"
+            >
+              Book a test drive
+            </ButtonLink>
+          </Reveal>
+        </div>
+
+        {/* Location tag, bottom-right over the photo */}
+        <p className="font-cond absolute right-8 bottom-24 hidden items-center gap-3 text-xs text-white/80 lg:flex">
+          <span className="h-px w-10 bg-white/50" /> S7 Panel Van · On the road
+          in Trinidad
+        </p>
+      </section>
+
+      {/* Spec strip overlaps the hero edge */}
+      <div className="container-x relative z-10 -mt-14">
+        <Reveal delay={0.3}>
+          <div className="cut relative shadow-[0_30px_60px_-30px_rgba(11,13,46,0.45)]">
+            <SpecStrip
+              items={[
+                { k: "1.6L petrol engine", v: "120", u: "hp" },
+                { k: "Payload capacity", v: "1,500", u: "kg" },
+                { k: "Seats in the SP7", v: "Up to 14" },
+                { k: "Fuel economy", v: "12.1", u: "km/L" },
+              ]}
+            />
+          </div>
         </Reveal>
       </div>
-    </section>
+    </>
   );
 }
 
 function Range() {
   return (
-    <section className="relative py-20 sm:py-28" aria-labelledby="range-title">
+    <section
+      className="relative pt-20 pb-24 sm:pt-28 sm:pb-32"
+      aria-labelledby="range-title"
+    >
       <div className="container-x">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal>
-            <SectionHeading
-              eyebrow="The range"
-              title={<span id="range-title">Work-ready commercial vehicles.</span>}
-              lead="KAMA Commercial Vehicles are built to serve your business — four models, one tough 1.6L powertrain, and standard tech you'd expect in a car."
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ButtonLink href="/compare" variant="outline">
-              Compare models <ArrowRight className="size-4" />
-            </ButtonLink>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 grid gap-10">
-          {[
-            { label: "Vans", sub: "S7 Panel Van & SP7 Passenger Van", list: vehicles.filter((v) => v.family === "van") },
-            { label: "Trucks", sub: "V-Series 3400 Single & Double Cab", list: vehicles.filter((v) => v.family === "truck") },
-          ].map((g) => (
-            <div key={g.label}>
-              <div className="mb-5 flex items-baseline gap-3">
-                <h3 className="font-badge text-xl text-navy-950">{g.label}</h3>
-                <span className="text-sm text-muted">{g.sub}</span>
-              </div>
-              <ul className="grid gap-6 md:grid-cols-2">
-                {g.list.map((v, i) => (
-                  <Reveal as="li" key={v.slug} delay={i * 0.08}>
-                    <ModelCard v={v} />
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <Reveal>
+          <SectionHeading
+            layout="split"
+            eyebrow="The range"
+            title={<span id="range-title">Four models. One job: work.</span>}
+            lead="Two vans and two trucks on one proven 1.6L powertrain — with the cabin tech you'd expect in a car."
+            aside={
+              <ButtonLink href="/compare" variant="outline">
+                Compare all models <ArrowRight className="size-4" />
+              </ButtonLink>
+            }
+          />
+        </Reveal>
+        <Reveal delay={0.1} className="mt-14">
+          <Lineup />
+        </Reveal>
       </div>
     </section>
   );
 }
 
 function Marquee() {
-  const words = ["Crew in.", "Load up.", "Move out.", "Maximum volume.", "Real-world deliveries.", "Built for real work."];
+  const words = [
+    "Crew in",
+    "Load up",
+    "Move out",
+    "Maximum volume",
+    "Real-world deliveries",
+    "Built for real work",
+  ];
   const row = [...words, ...words];
   return (
-    <div className="overflow-hidden bg-kama-600 py-5 text-white" aria-hidden>
-      <div className="flex w-max animate-marquee gap-10">
+    <div
+      className="relative overflow-hidden bg-kama-600 py-5 text-white"
+      aria-hidden
+    >
+      <div className="flex w-max animate-marquee items-center gap-8">
         {[...row, ...row].map((w, i) => (
-          <span key={i} className="font-badge flex items-center gap-10 text-2xl whitespace-nowrap sm:text-3xl">
-            {w} <span className="size-2.5 rounded-full bg-cyan-accent" />
+          <span
+            key={i}
+            className="font-badge flex items-center gap-8 text-2xl whitespace-nowrap sm:text-[2rem]"
+          >
+            {w}
+            <Slashes className="h-5 w-auto text-cyan-accent" />
           </span>
         ))}
       </div>
@@ -169,72 +192,161 @@ function Marquee() {
 }
 
 function BuiltForBusiness() {
+  const standard = [
+    {
+      Icon: Snowflake,
+      t: "Factory air conditioning",
+      d: "Plus power windows and central locking.",
+    },
+    { Icon: Camera, t: "Reversing camera", d: "On the MP5 multimedia screen." },
+    {
+      Icon: ShieldCheck,
+      t: "ABS anti-lock brakes",
+      d: "With side anti-collision bars.",
+    },
+    {
+      Icon: SquareParking,
+      t: "Front & rear fog lamps",
+      d: "For early starts and tropical downpours.",
+    },
+    {
+      Icon: Fuel,
+      t: "12.1 km/L",
+      d: "From a 60 L tank — fewer stops on long routes.",
+    },
+    {
+      Icon: Wrench,
+      t: "Full-size spare",
+      d: "Simple, proven mechanicals keep costs low.",
+    },
+  ];
   return (
-    <section className="bg-mist py-20 sm:py-28">
+    <section className="bg-mist py-24 sm:py-32">
       <div className="container-x">
         <Reveal>
           <SectionHeading
+            layout="split"
             eyebrow="Built for business"
             title="Everything your business needs. Nothing it doesn't."
-            lead="Standard across the range: factory A/C, smartphone integration, a reversing camera and ABS — at a price that keeps your fleet working for you."
+            lead="Standard across the range — no option packs, no surprises. Just the kit that keeps a working day moving."
           />
         </Reveal>
 
-        <div className="mt-14 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6 lg:grid-cols-12">
-          <Reveal className="relative isolate overflow-hidden rounded-3xl text-white md:col-span-6 md:row-span-2 lg:col-span-7">
-            <Image src={cargoImg} alt="S7 Panel Van rear doors open to a clean, square cargo bay" fill placeholder="blur" sizes="(min-width:1024px) 58vw, 100vw" className="-z-10 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
-            <div className="flex h-full min-h-[420px] flex-col justify-end p-7 sm:p-9">
-              <p className="text-sm font-semibold tracking-wider text-cyan-accent uppercase">S7 Panel Van</p>
-              <p className="font-headline mt-2 text-3xl sm:text-4xl">9.51 × 5.09 × 4.43 ft cargo box</p>
-              <p className="mt-3 max-w-md text-white/75">Vertical 50/50 split rear doors and a sliding side door — load from the back or the kerb.</p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.05} className="relative isolate overflow-hidden rounded-3xl text-white md:col-span-3 lg:col-span-5">
-            <Image src={steeringImg} alt="KAMA steering wheel and instrument cluster" fill placeholder="blur" sizes="(min-width:1024px) 40vw, 50vw" className="-z-10 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-navy-950/10" />
-            <div className="flex h-full flex-col justify-end p-7">
-              <p className="font-headline text-2xl">Apple CarPlay & Android Auto</p>
-              <p className="mt-1 text-white/75">MP5 multimedia with reversing camera</p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1} className="flex flex-col justify-between rounded-3xl bg-navy-950 p-7 text-white md:col-span-3 lg:col-span-5">
-            <p className="text-sm font-semibold tracking-wider text-white/60 uppercase">Payload</p>
-            <div>
-              <p className="font-headline text-6xl">
-                1,500<span className="ml-1 text-2xl text-cyan-accent">kg</span>
+        <div className="mt-14 grid gap-4 lg:grid-cols-12">
+          <Reveal className="cut relative isolate min-h-[420px] overflow-hidden text-white lg:col-span-7 lg:min-h-[560px]">
+            <Image
+              src={cargoImg}
+              alt="S7 Panel Van rear doors open to a clean, square cargo bay"
+              fill
+              placeholder="blur"
+              sizes="(min-width:1024px) 58vw, 100vw"
+              className="-z-10 object-cover"
+            />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.92)_0%,rgba(11,13,46,0.4)_35%,transparent_60%)]" />
+            <div className="flex h-full flex-col justify-end p-7 sm:p-10">
+              <p className="font-cond text-xs text-cyan-accent sm:text-sm">
+                S7 Panel Van · Cargo box
               </p>
-              <p className="mt-2 text-white/70">S7 Panel Van and V-Series 3400 trucks</p>
+              <p className="font-headline mt-3 text-3xl sm:text-5xl">
+                9.51 × 5.09 × 4.43
+                <span className="ml-1.5 text-xl text-cyan-accent sm:text-2xl">
+                  ft
+                </span>
+              </p>
+              <p className="mt-3 max-w-md text-white/75">
+                Vertical 50/50 split rear doors and a sliding side door — load
+                from the back or the kerb.
+              </p>
             </div>
           </Reveal>
 
-          <Reveal delay={0.05} className="relative isolate overflow-hidden rounded-3xl text-white md:col-span-3 lg:col-span-4">
-            <Image src={seatingImg} alt="SP7 passenger seating" fill placeholder="blur" sizes="(min-width:1024px) 33vw, 50vw" className="-z-10 object-cover object-[center_75%]" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
+          <Reveal
+            delay={0.08}
+            className="flex flex-col bg-white p-7 sm:p-10 lg:col-span-5"
+          >
+            <div className="flex items-center justify-between">
+              <p className="font-cond text-xs text-muted">
+                Standard on every KAMA
+              </p>
+              <Slashes className="h-3.5 w-auto text-kama-600" />
+            </div>
+            <ul className="mt-4 flex flex-1 flex-col justify-between divide-y divide-line">
+              {standard.map(({ Icon, t, d }) => (
+                <li
+                  key={t}
+                  className="grid grid-cols-[2rem_1fr] items-start gap-3 py-4"
+                >
+                  <Icon
+                    className="mt-0.5 size-5 text-kama-600"
+                    strokeWidth={1.75}
+                  />
+                  <div>
+                    <p className="font-semibold text-navy-950">{t}</p>
+                    <p className="mt-0.5 text-sm text-muted">{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal className="cut relative isolate min-h-[300px] overflow-hidden text-white lg:col-span-4">
+            <Image
+              src={steeringImg}
+              alt="KAMA steering wheel and instrument cluster"
+              fill
+              placeholder="blur"
+              sizes="(min-width:1024px) 33vw, 100vw"
+              className="-z-10 object-cover"
+            />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.92)_0%,rgba(11,13,46,0.3)_50%,rgba(11,13,46,0.1)_100%)]" />
             <div className="flex h-full flex-col justify-end p-7">
-              <p className="font-headline text-2xl">14 seats. No Heavy-T.</p>
-              <p className="mt-1 text-white/75">SP7 Passenger Van — 2,810 kg GVW</p>
+              <p className="font-cond text-xs text-cyan-accent">Every model</p>
+              <p className="font-headline mt-2 text-2xl">
+                Apple CarPlay & Android Auto
+              </p>
             </div>
           </Reveal>
 
-          {[
-            { Icon: Fuel, t: "12.1 km/L", d: "Petrol efficiency with a 60 L tank for long routes." },
-            { Icon: Snowflake, t: "Factory A/C", d: "Cool cabins, power windows and central locking as standard." },
-            { Icon: ShieldCheck, t: "ABS & more", d: "Fog lamps front & rear, anti-collision bars, 3-point belts." },
-            { Icon: Wrench, t: "Low running costs", d: "Simple, proven mechanicals and a full-size spare tyre." },
-          ].map(({ Icon, t, d }, i) => (
-            <Reveal key={t} delay={0.05 * i} className="card-surface flex flex-col justify-between p-7 md:col-span-3 lg:col-span-2">
-              <span className="grid size-12 place-items-center rounded-2xl bg-kama-50 text-kama-600">
-                <Icon className="size-6" />
-              </span>
-              <div className="mt-8">
-                <p className="font-headline text-xl text-navy-950">{t}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
-              </div>
-            </Reveal>
-          ))}
+          <Reveal
+            delay={0.06}
+            className="cut relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden bg-navy-950 p-7 text-white lg:col-span-4"
+          >
+            <div className="blueprint absolute inset-0 -z-10" />
+            <Slashes className="absolute -right-6 -bottom-4 -z-10 h-48 w-auto text-kama-600/60" />
+            <p className="font-cond text-xs text-cyan-accent">Payload</p>
+            <div>
+              <p className="font-headline text-7xl leading-none">
+                1,500
+                <span className="ml-1.5 text-2xl text-cyan-accent">kg</span>
+              </p>
+              <p className="mt-3 text-white/70">
+                S7 Panel Van and both V-Series 3400 trucks
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal
+            delay={0.12}
+            className="cut relative isolate min-h-[300px] overflow-hidden text-white lg:col-span-4"
+          >
+            <Image
+              src={seatingImg}
+              alt="SP7 passenger seating"
+              fill
+              placeholder="blur"
+              sizes="(min-width:1024px) 33vw, 100vw"
+              className="-z-10 object-cover object-[center_70%]"
+            />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(11,13,46,0.92)_0%,rgba(11,13,46,0.3)_50%,rgba(11,13,46,0.1)_100%)]" />
+            <div className="flex h-full flex-col justify-end p-7">
+              <p className="font-cond text-xs text-cyan-accent">
+                SP7 Passenger Van
+              </p>
+              <p className="font-headline mt-2 text-2xl">
+                14 seats. No Heavy-T.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -245,33 +357,63 @@ function CrewBanner() {
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
       <div className="absolute inset-0 -z-10">
-        <Image src={coastImg} alt="KAMA V-Series 3400 Double Cab hauling equipment along a Caribbean coastal road" fill placeholder="blur" sizes="100vw" quality={90} className="object-cover object-[70%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/50 to-transparent" />
+        <Image
+          src={coastImg}
+          alt="KAMA V-Series 3400 Double Cab hauling equipment along a Caribbean coastal road"
+          fill
+          placeholder="blur"
+          sizes="100vw"
+          quality={90}
+          className="object-cover object-[70%_center]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,13,46,0.94)_0%,rgba(11,13,46,0.75)_35%,rgba(11,13,46,0.1)_70%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,46,0.6)_0%,transparent_30%)] max-lg:bg-navy-950/55" />
       </div>
-      <div className="container-x flex min-h-[640px] flex-col justify-center py-24">
-        <Reveal className="max-w-xl">
+      <div className="container-x flex min-h-[680px] flex-col justify-center py-24">
+        <Reveal className="max-w-2xl">
           <p className="eyebrow text-cyan-accent">V-Series 3400 Double Cab</p>
-          <h2 className="font-headline mt-5 text-4xl leading-[1.02] uppercase sm:text-6xl">
+          <h2 className="font-headline mt-6 text-[2.5rem] leading-[0.98] uppercase sm:text-[3.4rem]">
             Carries the crew<span className="text-cyan-accent">.</span>
             <br />
             Hauls the load<span className="text-cyan-accent">.</span>
           </h2>
-          <p className="mt-6 text-lg text-white/75">
-            Designed to haul heavy equipment in the bed while comfortably accommodating the crew inside. Six seats, four doors,
-            1,500 kg payload.
+          <p className="mt-6 max-w-xl text-lg text-white/75">
+            Heavy equipment in the bed, the whole crew comfortable inside. Six
+            seats, four doors and a 1,500 kg payload.
           </p>
-          <ul className="mt-6 grid gap-2 text-white/85 sm:grid-cols-2">
-            {["Powerful performance under full load", "Stable handling at highway speeds", "Reliable on coastal roads", "Designed for real work"].map((t) => (
-              <li key={t} className="flex items-center gap-2 text-sm">
-                <span className="size-1.5 rounded-full bg-cyan-accent" /> {t}
-              </li>
+          <dl className="mt-8 grid max-w-xl grid-cols-3 border-y border-white/15">
+            {[
+              ["Seats", "6"],
+              ["Payload", "1,500 kg"],
+              ["Bed length", "9.84 ft"],
+            ].map(([k, val], i) => (
+              <div
+                key={k}
+                className={
+                  i > 0 ? "border-l border-white/15 py-4 pl-4" : "py-4"
+                }
+              >
+                <dt className="font-cond text-[11px] text-white/55">{k}</dt>
+                <dd className="font-headline mt-1 text-xl sm:text-2xl">
+                  {val}
+                </dd>
+              </div>
             ))}
-          </ul>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/models/v-series-3400-double-cab" size="lg" variant="light">
-              Explore Double Cab <ArrowRight className="size-5" />
+          </dl>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <ButtonLink
+              href="/models/v-series-3400-double-cab"
+              size="lg"
+              variant="light"
+            >
+              Explore Double Cab{" "}
+              <ArrowUpRight className="size-5 transition-transform group-hover/btn:rotate-45" />
             </ButtonLink>
-            <ButtonLink href="/book?type=test_drive&model=v-series-3400-double-cab" size="lg" variant="outline-light">
+            <ButtonLink
+              href="/book?type=test_drive&model=v-series-3400-double-cab"
+              size="lg"
+              variant="outline-light"
+            >
               Test drive it
             </ButtonLink>
           </div>
@@ -283,52 +425,99 @@ function CrewBanner() {
 
 function WhyKama() {
   return (
-    <section id="why-kama" className="py-20 sm:py-28">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-2">
+    <section id="why-kama" className="py-24 sm:py-32">
+      <div className="container-x">
         <Reveal>
-          <SectionHeading
-            eyebrow="Why KAMA"
-            title={
-              <>
-                Built on strength, reliability <span className="text-kama-600">& innovation.</span>
-              </>
-            }
-          />
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-            <p>
-              As one of China&apos;s leading commercial vehicle manufacturers, KAMA has earned global trust for delivering durable,
-              high-performance trucks that keep businesses moving.
-            </p>
-            <p>
-              With a presence in over 80 countries, KAMA&apos;s lineup ranges from light-duty transporters to heavy-duty workhorses —
-              each engineered for efficiency, endurance and value.
-            </p>
-            <p className="font-semibold text-navy-950">KAMA — powering industries, building economies, and moving the world forward.</p>
-          </div>
-          <dl className="mt-10 grid grid-cols-3 gap-4">
-            {[
-              { v: "80+", k: "Countries" },
-              { v: "3", k: "T&T showrooms" },
-              { v: "4", k: "Models in T&T" },
-            ].map(({ v, k }) => (
-              <div key={k} className="flex flex-col-reverse border-l-2 border-kama-600 pl-4">
-                <dt className="mt-1 text-sm text-muted">{k}</dt>
-                <dd className="font-headline text-4xl text-navy-950">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="eyebrow">Why KAMA</p>
+          <p className="font-headline mt-6 max-w-6xl text-[1.9rem] leading-[1.08] text-balance text-navy-950 sm:text-5xl lg:text-[3.4rem]">
+            One of China&apos;s leading commercial vehicle makers,{" "}
+            <span className="text-kama-600">
+              trusted in more than 80 countries
+            </span>{" "}
+            — and backed here at home by Southern Sales.
+          </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-            <Image src={vansImg} alt="KAMA S7 Panel Van and SP7 Passenger Van" fill placeholder="blur" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-          </div>
-          <div className="absolute -bottom-8 -left-4 w-[62%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl sm:-left-10">
-            <div className="relative aspect-[16/10]">
-              <Image src={trucksImg} alt="KAMA V-Series 3400 Single and Double Cab" fill placeholder="blur" sizes="40vw" className="object-cover" />
-            </div>
-          </div>
-        </Reveal>
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          {[
+            {
+              img: vansImg,
+              alt: "KAMA S7 Panel Van and SP7 Passenger Van",
+              label: "Vans",
+              sub: "S7 Panel · SP7 Passenger",
+              href: "/models#vans",
+            },
+            {
+              img: trucksImg,
+              alt: "KAMA V-Series 3400 Single and Double Cab",
+              label: "Trucks",
+              sub: "V-Series 3400 Single · Double Cab",
+              href: "/models#trucks",
+            },
+          ].map((t, i) => (
+            <Reveal key={t.label} delay={i * 0.08}>
+              <Link
+                href={t.href}
+                className="group cut relative block aspect-[16/9] overflow-hidden bg-mist"
+              >
+                <Image
+                  src={t.img}
+                  alt={t.alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width:768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,13,46,0.85)_0%,transparent_45%)]" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white sm:p-8">
+                  <div>
+                    <p className="font-badge text-3xl sm:text-4xl">{t.label}</p>
+                    <p className="font-cond mt-1 text-xs text-white/70">
+                      {t.sub}
+                    </p>
+                  </div>
+                  <span className="cut-tr grid size-11 place-items-center bg-white text-navy-950 transition-colors group-hover:bg-kama-600 group-hover:text-white">
+                    <ArrowUpRight className="size-5" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-12 lg:grid-cols-12">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-muted lg:col-span-6">
+            <p>
+              KAMA has earned global trust for durable, high-performance
+              commercial vehicles — from light-duty transporters to heavy-duty
+              workhorses, each engineered for efficiency, endurance and value.
+            </p>
+            <p>
+              In Trinidad and Tobago, every KAMA is sold and serviced by
+              Southern Sales & Service Company Limited, with showrooms in San
+              Fernando and Port of Spain and a dealer partner in Tobago.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+            <dl className="grid grid-cols-3 border-t-2 border-navy-950">
+              {[
+                { v: "80+", k: "Countries" },
+                { v: "3", k: "T&T locations" },
+                { v: "4", k: "Models in T&T" },
+              ].map(({ v, k }, i) => (
+                <div
+                  key={k}
+                  className={`flex flex-col-reverse pt-5 ${i > 0 ? "border-l border-line pl-5" : ""}`}
+                >
+                  <dt className="font-cond mt-2 text-xs text-muted">{k}</dt>
+                  <dd className="font-headline text-5xl leading-none text-navy-950 sm:text-6xl">
+                    {v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -336,53 +525,83 @@ function WhyKama() {
 
 function Showrooms() {
   return (
-    <section className="bg-mist py-20 sm:py-28">
+    <section className="bg-mist py-24 sm:py-32">
       <div className="container-x">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy-800 px-6 py-14 text-white sm:px-14 sm:py-16">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_100%_at_100%_0%,rgba(46,197,245,0.35),transparent_60%),radial-gradient(60%_80%_at_0%_100%,rgba(58,75,214,0.7),transparent_60%)]" />
-          <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
-            <div>
-              <h2 className="font-headline text-3xl leading-tight uppercase sm:text-5xl">
-                Drive it before
-                <br /> you decide<span className="text-cyan-accent">.</span>
+        <div className="cut-lg relative isolate overflow-hidden bg-navy-950 px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16">
+          <div className="blueprint absolute inset-0 -z-10" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_100%_100%,rgba(58,75,214,0.55),transparent_70%)]" />
+          <Slashes className="absolute top-1/2 right-[-3%] -z-10 hidden h-[130%] w-auto -translate-y-1/2 text-white/[0.04] lg:block" />
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="eyebrow text-cyan-accent">Test drive</p>
+              <h2 className="font-headline mt-5 text-[2.25rem] leading-[1] uppercase sm:text-6xl">
+                Drive it before you decide
+                <span className="text-cyan-accent">.</span>
               </h2>
-              <p className="mt-4 max-w-lg text-white/75">
-                Book a test drive at San Fernando, Port of Spain or Tobago. Bring your crew, bring your load list — we&apos;ll
-                help you pick the right KAMA.
+              <p className="mt-5 max-w-lg text-white/70">
+                Book a test drive in San Fernando, Port of Spain or Tobago.
+                Bring your crew and your load list — we&apos;ll help you pick
+                the right KAMA.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <ButtonLink href="/book?type=test_drive" size="lg" variant="light">
-                Book a test drive
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 lg:col-span-5 lg:justify-end">
+              <ButtonLink
+                href="/book?type=test_drive"
+                size="lg"
+                variant="light"
+              >
+                Book a test drive{" "}
+                <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
               </ButtonLink>
-              <ButtonLink href="/book?type=quote" size="lg" variant="outline-light">
+              <ButtonLink
+                href="/book?type=quote"
+                size="lg"
+                variant="outline-light"
+              >
                 Request a quote
               </ButtonLink>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {locations.map((l, i) => (
-            <Reveal key={l.id} delay={i * 0.06} className="card-surface flex flex-col p-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-kama-600 uppercase">{l.label}</p>
-              <h3 className="font-headline mt-3 text-2xl text-navy-950">{l.name}</h3>
+            <Reveal
+              key={l.id}
+              delay={i * 0.06}
+              className="flex flex-col bg-white p-7 sm:p-8"
+            >
+              <div className="flex items-baseline justify-between border-b border-line pb-4">
+                <p className="font-cond text-xs text-kama-600">
+                  {l.label}
+                </p>
+                <p className="font-cond text-xs text-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+              </div>
+              <h3 className="font-headline mt-5 text-2xl text-navy-950 sm:text-[1.75rem]">
+                {l.name}
+              </h3>
               <p className="mt-2 text-muted">{l.address.join(", ")}</p>
-              {l.note && <p className="mt-1 text-sm text-muted">{l.note}</p>}
-              <div className="mt-6 flex flex-wrap gap-2 pt-2">
-                <a href={`tel:${l.tel}`} className="inline-flex items-center gap-2 rounded-full bg-kama-600 px-4 py-2 text-sm font-semibold text-white hover:bg-kama-700">
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8">
+                <a
+                  href={`tel:${l.tel}`}
+                  className="font-cond cut-tr inline-flex h-11 items-center gap-2 bg-kama-600 px-4 text-sm text-white transition-colors hover:bg-kama-700"
+                >
                   <Phone className="size-4" /> {l.phone}
                 </a>
-                <a href={mapsUrl(l.mapsQuery)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:border-kama-600 hover:text-kama-600">
+                <a
+                  href={mapsUrl(l.mapsQuery)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-cond inline-flex items-center gap-2 text-sm text-navy-950 hover:text-kama-600"
+                >
                   <MapPin className="size-4" /> Directions
                 </a>
               </div>
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">
-          Prefer to talk? <Link href="/contact" className="font-semibold text-kama-600 hover:underline">See all contact options</Link>
-        </p>
       </div>
     </section>
   );

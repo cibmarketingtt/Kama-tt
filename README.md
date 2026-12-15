@@ -9,7 +9,9 @@ Marketing and lead-capture site for KAMA commercial vehicles in Trinidad & Tobag
 
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript
 - Tailwind CSS 4, Motion, Lucide icons
-- Self-hosted fonts: Poppins (brand body face) and Archivo Expanded (display)
+- Self-hosted Archivo variable font, used as one family: regular width for text, expanded italic for model badges and headlines, condensed caps for labels, data and buttons
+- Design system (`src/app/globals.css`, `src/components/ui.tsx`): the three diagonal bars of the KAMA mark (`<Slashes />`, `.eyebrow`), chamfered corners on the logo's diagonal (`.cut`, `.cut-tr`), slanted hero panels (`<SlantPanel />`), flat hairline-ruled panels instead of shadowed cards, and a spec-sheet figure strip (`<SpecStrip />`)
+- Brand photos were 2× upscaled with Real-ESRGAN for sharper display on high-density screens
 - Zod validation shared by the browser and the server; Nodemailer for SMTP
 
 ## Run it

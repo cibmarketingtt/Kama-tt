@@ -33,20 +33,22 @@ export default function ContactPage() {
               <iframe
                 title={`Map of KAMA ${l.name}`}
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(l.mapsQuery)}&z=15&output=embed`}
-                className="h-56 w-full border-0 grayscale-[30%]"
+                className="h-56 w-full border-0 bg-mist grayscale-[30%]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="flex flex-1 flex-col p-7">
-                <p className="text-xs font-semibold tracking-[0.18em] text-kama-600 uppercase">{l.label}</p>
-                <h2 className="font-headline mt-2 text-2xl text-navy-950">{l.name}</h2>
+              <div className="flex flex-1 flex-col p-7 sm:p-8">
+                <div className="flex items-baseline justify-between border-b border-line pb-4">
+                  <p className="font-cond text-xs text-kama-600">{l.label}</p>
+                  <p className="font-cond text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
+                </div>
+                <h2 className="font-headline mt-5 text-2xl text-navy-950 sm:text-[1.75rem]">{l.name}</h2>
                 <address className="mt-2 text-muted not-italic">{l.address.join(", ")}</address>
-                {l.note && <p className="mt-1 text-sm text-muted">{l.note}</p>}
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  <a href={`tel:${l.tel}`} className="inline-flex items-center gap-2 rounded-full bg-kama-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-kama-700">
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8">
+                  <a href={`tel:${l.tel}`} className="font-cond cut-tr inline-flex h-11 items-center gap-2 bg-kama-600 px-4 text-sm text-white hover:bg-kama-700">
                     <Phone className="size-4" /> {l.phone}
                   </a>
-                  <a href={mapsUrl(l.mapsQuery)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold hover:border-kama-600 hover:text-kama-600">
+                  <a href={mapsUrl(l.mapsQuery)} target="_blank" rel="noopener noreferrer" className="font-cond inline-flex h-11 items-center gap-2 px-1 text-sm text-navy-950 hover:text-kama-600">
                     <MapPin className="size-4" /> Directions
                   </a>
                 </div>
@@ -56,7 +58,7 @@ export default function ContactPage() {
         </div>
 
         <div className="container-x mt-16 grid items-start gap-6 md:grid-cols-2">
-          <div className="rounded-3xl bg-navy-950 p-8 text-white sm:p-10">
+          <div className="cut relative isolate overflow-hidden bg-navy-950 p-8 text-white sm:p-10">
             <h2 className="font-headline text-3xl">Ready when you are.</h2>
             <p className="mt-3 text-white/70">Book a test drive, get a fleet quote or schedule a service online in under two minutes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -79,7 +81,7 @@ export default function ContactPage() {
               ].map(({ href, handle, Icon, n }) => (
                 <li key={n}>
                   <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-kama-600">
-                    <span className="grid size-10 place-items-center rounded-full bg-kama-600 text-white">
+                    <span className="cut-tr grid size-10 place-items-center bg-kama-600 text-white">
                       <Icon className="size-5" />
                     </span>
                     <span>

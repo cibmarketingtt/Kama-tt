@@ -195,7 +195,7 @@ export function LeadForm({
                   onClick={() => setType(t)}
                   className={cx(
                     "rounded-2xl border p-3 text-left transition-all duration-300 sm:p-4",
-                    active ? "border-kama-600 bg-kama-50 ring-4 ring-kama-500/10" : "border-line hover:border-kama-300",
+                    active ? "border-kama-600 bg-kama-50 shadow-[inset_0_0_0_1px_var(--color-kama-600)]" : "border-line hover:border-kama-300",
                   )}
                 >
                   <Icon className={cx("size-5", active ? "text-kama-600" : "text-muted")} />
@@ -219,7 +219,7 @@ export function LeadForm({
                 key={v.slug}
                 className={cx(
                   "group relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-300",
-                  active ? "border-kama-600 ring-4 ring-kama-500/10" : "border-line hover:border-kama-300",
+                  active ? "border-kama-600 shadow-[inset_0_0_0_1px_var(--color-kama-600)]" : "border-line hover:border-kama-300",
                 )}
               >
                 <input
@@ -235,7 +235,7 @@ export function LeadForm({
                 </span>
                 <span className="block px-3 py-2.5">
                   <span className="font-badge block text-[15px] leading-none text-navy-950">{v.name}</span>
-                  <span className="mt-1 block text-xs text-muted">{v.body}</span>
+                  <span className="font-cond mt-1 block text-[11px] text-muted">{v.body}</span>
                 </span>
                 {active && <CircleCheck className="absolute top-2 right-2 size-6 rounded-full bg-white text-kama-600" />}
               </label>

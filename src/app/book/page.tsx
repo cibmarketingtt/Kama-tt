@@ -48,7 +48,7 @@ export default function BookPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-3xl bg-navy-950 p-6 text-white">
+            <div className="cut bg-navy-950 p-6 text-white">
               <Clock className="size-6 text-cyan-accent" />
               <p className="mt-3 font-semibold">What happens next?</p>
               <ol className="mt-3 space-y-2 text-sm text-white/70">

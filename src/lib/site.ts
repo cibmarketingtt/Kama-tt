@@ -28,14 +28,13 @@ export type Location = {
   phone: string;
   tel: string;
   mapsQuery: string;
-  note?: string;
 };
 
 export const locations: Location[] = [
   {
     id: "san-fernando",
     name: "San Fernando",
-    label: "Location 1 · Head Office",
+    label: "Head office & showroom",
     address: ["16-18 Cipero Road", "San Fernando"],
     phone: "(868) 657-8541",
     tel: "+18686578541",
@@ -44,7 +43,7 @@ export const locations: Location[] = [
   {
     id: "port-of-spain",
     name: "Port of Spain",
-    label: "Location 2",
+    label: "Showroom",
     address: ["17-19 Tragarete Road", "Port of Spain"],
     phone: "(868) 625-2461",
     tel: "+18686252461",
@@ -53,12 +52,11 @@ export const locations: Location[] = [
   {
     id: "tobago",
     name: "Tobago",
-    label: "Location 3",
+    label: "Authorised dealer partner",
     address: ["Jones Motors", "Plymouth, Tobago"],
     phone: "(868) 639-3511",
     tel: "+18686393511",
     mapsQuery: "Jones Motors, Plymouth, Tobago",
-    note: "Authorised dealer partner",
   },
 ];
 

@@ -76,7 +76,7 @@ export default function ComparePage() {
       <section className="py-16 sm:py-24">
         <div className="container-x">
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            <table className="w-full min-w-[860px] border-separate border-spacing-0 text-[15px]">
+            <table className="w-full min-w-[860px] table-fixed border-separate border-spacing-0 text-[15px]">
               <caption className="sr-only">KAMA model comparison</caption>
               <thead>
                 <tr>
@@ -84,11 +84,11 @@ export default function ComparePage() {
                   {vehicles.map((v) => (
                     <th key={v.slug} scope="col" className="px-3 pb-6 align-bottom font-normal">
                       <Link href={`/models/${v.slug}`} className="group block">
-                        <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-mist">
+                        <span className="cut-sm relative block aspect-[16/10] overflow-hidden bg-mist">
                           <Image src={v.card.src} alt={v.card.alt} fill sizes="240px" placeholder="blur" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         </span>
                         <span className="font-badge mt-4 block text-xl leading-none text-navy-950">{v.name}</span>
-                        <span className="mt-1 block text-sm text-muted">{v.body}</span>
+                        <span className="font-cond mt-1.5 block text-xs text-kama-600">{v.body}</span>
                       </Link>
                       <ButtonLink href={`/book?type=test_drive&model=${v.slug}`} size="sm" className="mt-4 w-full">
                         Test drive
@@ -100,7 +100,7 @@ export default function ComparePage() {
               {groups.map((g) => (
                 <tbody key={g.title}>
                   <tr>
-                    <th colSpan={5} scope="colgroup" className="sticky left-0 bg-white pt-8 pb-3 text-left text-xs font-semibold tracking-[0.18em] text-kama-600 uppercase">
+                    <th colSpan={5} scope="colgroup" className="font-cond sticky left-0 bg-white pt-10 pb-3 text-left text-sm text-navy-950">
                       {g.title}
                     </th>
                   </tr>

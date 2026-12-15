@@ -57,14 +57,14 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cx(
-                  "relative rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
+                  "font-cond relative px-4 py-2 text-[13px] transition-colors",
                   solid ? "text-ink/80 hover:text-kama-600" : "text-white/85 hover:text-white",
                   active && (solid ? "text-kama-600" : "text-white"),
                 )}
               >
                 {item.label}
                 {active && (
-                  <span className={cx("absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full", solid ? "bg-kama-600" : "bg-white")} />
+                  <span className={cx("absolute inset-x-4 -bottom-0.5 h-0.5", solid ? "bg-kama-600" : "bg-white")} />
                 )}
               </Link>
             );
@@ -75,7 +75,7 @@ export function Header() {
           <a
             href={`tel:${locations[0].tel}`}
             className={cx(
-              "hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors md:inline-flex",
+              "font-cond hidden items-center gap-2 px-3 py-2 text-[13px] transition-colors md:inline-flex",
               solid ? "text-ink/80 hover:text-kama-600" : "text-white/85 hover:text-white",
             )}
           >
@@ -92,7 +92,7 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             className={cx(
-              "relative z-10 grid size-11 place-items-center rounded-full transition-colors lg:hidden",
+              "relative z-10 grid size-11 place-items-center transition-colors lg:hidden",
               solid ? "text-ink hover:bg-mist" : "text-white hover:bg-white/10",
             )}
           >
@@ -112,7 +112,7 @@ export function Header() {
             className="fixed inset-x-0 top-[72px] bottom-0 overflow-y-auto bg-white lg:hidden"
           >
             <div className="container-x py-6">
-              <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">Models</p>
+              <p className="font-cond text-xs text-muted">Models</p>
               <ul className="mt-3 grid grid-cols-2 gap-3">
                 {vehicles.map((v) => (
                   <li key={v.slug}>
@@ -121,7 +121,7 @@ export function Header() {
                       className="block rounded-2xl border border-line p-4 transition-colors hover:border-kama-500"
                     >
                       <span className="font-badge block text-lg leading-none text-navy-900">{v.name}</span>
-                      <span className="mt-1 block text-sm text-muted">{v.body}</span>
+                      <span className="font-cond mt-1.5 block text-[11px] text-muted">{v.body}</span>
                     </Link>
                   </li>
                 ))}

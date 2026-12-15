@@ -46,7 +46,7 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
             type="button"
             onClick={() => open(i)}
             className={cx(
-              "group relative overflow-hidden rounded-2xl bg-mist text-left focus-visible:outline-4",
+              "group relative overflow-hidden rounded-sm bg-mist text-left focus-visible:outline-4",
               i === 0 && "col-span-2 row-span-2",
               i > 0 && i === photos.length - 1 && cx(lastSpanSm, lastSpan),
             )}
@@ -62,9 +62,9 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
             {p.caption && (
-              <span className="absolute bottom-3 left-4 right-12 text-sm font-medium text-white">{p.caption}</span>
+              <span className="font-cond absolute right-12 bottom-3.5 left-4 text-xs text-white">{p.caption}</span>
             )}
-            <span className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+            <span className="absolute right-3 bottom-3 grid size-8 place-items-center bg-white text-navy-950 opacity-0 transition group-hover:opacity-100">
               <Expand className="size-4" />
             </span>
           </button>
