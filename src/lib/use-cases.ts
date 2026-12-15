@@ -47,7 +47,8 @@ export type UseCaseContent = {
   title: string;
   lead: string;
   cases: UseCase[];
-  load: LoadGuide;
+  /** payload examples; vans show a running-cost calculator instead */
+  load?: LoadGuide;
 };
 
 /** Average adult (with a little gear) used for the load maths below. */
@@ -68,7 +69,11 @@ export const useCases: Record<string, UseCaseContent> = {
         icon: Store,
         title: "Wholesale & distribution",
         text: "Restock mini-marts, parlours and bars with drinks, snacks and groceries in one closed, weatherproof run.",
-        who: ["Beverage distributors", "Grocery wholesalers", "Snack suppliers"],
+        who: [
+          "Beverage distributors",
+          "Grocery wholesalers",
+          "Snack suppliers",
+        ],
       },
       {
         icon: Wrench,
@@ -95,17 +100,6 @@ export const useCases: Record<string, UseCaseContent> = {
         who: ["Party rentals", "Sound & lighting", "Event planners"],
       },
     ],
-    load: {
-      budgetKg: 1500 - PERSON_KG,
-      heading: "What about 1,400 kg looks like",
-      note: "With the driver aboard, roughly 1,400 kg of the 1,500 kg payload is left for cargo.",
-      items: [
-        { qty: "≈145", item: "cases of canned drinks", each: "24 × 355 ml, ≈9.5 kg each" },
-        { qty: "≈70", item: "5-gallon water bottles", each: "≈19 kg each, full" },
-        { qty: "≈60", item: "50 lb bags of flour or rice", each: "≈22.7 kg each" },
-        { qty: "≈32", item: "bags of cement", each: "42.5 kg each" },
-      ],
-    },
   },
 
   "sp7-passenger-van": {
@@ -149,16 +143,6 @@ export const useCases: Record<string, UseCaseContent> = {
         who: ["Private hire operators", "Large families", "Community groups"],
       },
     ],
-    load: {
-      budgetKg: 1120 - 12 * PERSON_KG,
-      heading: "With every seat filled",
-      note: "The SP7's 1,120 kg payload covers everyone aboard as well as their bags.",
-      items: [
-        { qty: "12", item: "people aboard", each: "driver included" },
-        { qty: "≈960 kg", item: "for passengers", each: "at ≈80 kg per person" },
-        { qty: "≈160 kg", item: "left for bags & luggage", each: "with a full van" },
-      ],
-    },
   },
 
   "v-series-3400-single-cab": {
@@ -209,8 +193,16 @@ export const useCases: Record<string, UseCaseContent> = {
       items: [
         { qty: "≈32", item: "bags of cement", each: "42.5 kg each" },
         { qty: "≈85", item: "6-inch concrete blocks", each: "≈16 kg each" },
-        { qty: "≈50", item: "sheets of ¾-inch plywood", each: "4 × 8 ft, ≈28 kg each" },
-        { qty: "≈70", item: "5-gallon water bottles", each: "≈19 kg each, full" },
+        {
+          qty: "≈50",
+          item: "sheets of ¾-inch plywood",
+          each: "4 × 8 ft, ≈28 kg each",
+        },
+        {
+          qty: "≈70",
+          item: "5-gallon water bottles",
+          each: "≈19 kg each, full",
+        },
         { qty: "≈900", item: "green coconuts", each: "≈1.5 kg each" },
         { qty: "≈1 yd³", item: "of sand", each: "≈1,200 kg" },
       ],
@@ -231,7 +223,11 @@ export const useCases: Record<string, UseCaseContent> = {
         icon: Zap,
         title: "Utilities & maintenance",
         text: "Line, pipe and maintenance teams with ladders, cable and spares in the bed.",
-        who: ["Electrical contractors", "Water & sewer works", "Telecom installers"],
+        who: [
+          "Electrical contractors",
+          "Water & sewer works",
+          "Telecom installers",
+        ],
       },
       {
         icon: Shovel,
@@ -265,10 +261,18 @@ export const useCases: Record<string, UseCaseContent> = {
       items: [
         { qty: "≈23", item: "bags of cement", each: "42.5 kg each" },
         { qty: "≈60", item: "6-inch concrete blocks", each: "≈16 kg each" },
-        { qty: "≈50", item: "5-gallon water bottles", each: "≈19 kg each, full" },
+        {
+          qty: "≈50",
+          item: "5-gallon water bottles",
+          each: "≈19 kg each, full",
+        },
         { qty: "≈650", item: "green coconuts", each: "≈1.5 kg each" },
         { qty: "≈¾ yd³", item: "of sand", each: "≈900 kg" },
-        { qty: "≈44", item: "50 lb bags of animal feed", each: "≈22.7 kg each" },
+        {
+          qty: "≈44",
+          item: "50 lb bags of animal feed",
+          each: "≈22.7 kg each",
+        },
       ],
     },
   },

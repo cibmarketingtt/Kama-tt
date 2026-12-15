@@ -20,6 +20,18 @@ export const site = {
   },
 } as const;
 
+/**
+ * Pump prices used as the starting point of the fuel-cost calculator (TT$ per litre).
+ * T&T prices are set by government: update these whenever they change.
+ */
+export const fuelPrices = {
+  asOf: "December 2026",
+  grades: [
+    { id: "super", label: "Super", price: 5.97 },
+    { id: "premium", label: "Premium", price: 7.75 },
+  ],
+} as const;
+
 export type Location = {
   id: "san-fernando" | "port-of-spain" | "tobago";
   name: string;
