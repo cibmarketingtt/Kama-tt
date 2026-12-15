@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { fmt, vehicles } from "@/lib/vehicles";
+import { fmt, formatPrice, vehicles } from "@/lib/vehicles";
 import { buttonClass, cx } from "./ui";
 
 /** Showroom-style model selector: pick a model on the left, see it on the stage. */
@@ -35,7 +35,7 @@ export function Lineup() {
           u: "ft",
         }
       : { k: "GVW", v: fmt(v.gvwKg), u: "kg" },
-    { k: "Licence", v: v.heavyT ? "Heavy-T" : "Standard", u: "" },
+    { k: v.priceFrom ? "Starting from" : "Price", v: formatPrice(v), u: "" },
   ];
 
   return (

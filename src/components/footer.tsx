@@ -101,7 +101,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45">
             <span>© <CopyrightYear /> {site.distributor}</span>
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <span>*Specifications & features may vary.</span>
+            <span>*Prices in TT dollars and subject to change. Specifications & features may vary.</span>
           </div>
         </div>
       </div>

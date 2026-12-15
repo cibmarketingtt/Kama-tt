@@ -69,6 +69,11 @@ export type Vehicle = {
   gvwKg: number;
   curbKg: number;
   heavyT: boolean;
+  /** Trinidad & Tobago price in TT dollars */
+  price: number;
+  /** true when the price is the entry point of several configurations */
+  priceFrom?: boolean;
+  priceNote?: string;
   dims: Dim;
   dimsFt: string; // as printed on the official spec sheet
   cargo?: Dim;
@@ -192,6 +197,7 @@ export const vehicles: Vehicle[] = [
     gvwKg: 3150,
     curbKg: 1660,
     heavyT: true,
+    price: 180_000,
     dims: { l: 5265, w: 1715, h: 1995 },
     dimsFt: "17.27 × 5.63 × 6.55",
     cargo: { l: 2900, w: 1550, h: 1350 },
@@ -238,6 +244,9 @@ export const vehicles: Vehicle[] = [
     gvwKg: 2810,
     curbKg: 1690,
     heavyT: false,
+    price: 205_000,
+    priceFrom: true,
+    priceNote: "12-seat configuration",
     dims: { l: 5265, w: 1715, h: 1995 },
     dimsFt: "17.27 × 5.63 × 6.55",
     wheelbaseMm: 3450,
@@ -283,6 +292,7 @@ export const vehicles: Vehicle[] = [
     gvwKg: 3275,
     curbKg: 1775,
     heavyT: true,
+    price: 140_000,
     dims: { l: 5795, w: 1910, h: 2120 },
     dimsFt: "19.01 × 6.27 × 6.96",
     cargo: { l: 3500, w: 1820, h: 360 },
@@ -330,6 +340,7 @@ export const vehicles: Vehicle[] = [
     gvwKg: 3275,
     curbKg: 1775,
     heavyT: true,
+    price: 170_000,
     dims: { l: 5560, w: 1715, h: 2100 },
     dimsFt: "18.24 × 5.63 × 6.89",
     cargo: { l: 2350, w: 1625, h: 360 },
@@ -348,6 +359,11 @@ export const vehicles: Vehicle[] = [
     brochure: V_BROCHURE,
   },
 ];
+
+const ttd = new Intl.NumberFormat("en-TT", { maximumFractionDigits: 0 });
+
+/** e.g. "TT$180,000" */
+export const formatPrice = (v: Pick<Vehicle, "price">) => `TT$${ttd.format(v.price)}`;
 
 export const getVehicle = (slug: string) => vehicles.find((v) => v.slug === slug);
 

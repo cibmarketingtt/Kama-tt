@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import { ButtonLink, PageHero } from "@/components/ui";
-import { fmt, powertrain, vehicles, type Vehicle } from "@/lib/vehicles";
+import { fmt, formatPrice, powertrain, vehicles, type Vehicle } from "@/lib/vehicles";
 
 export const metadata: Metadata = {
   title: "Compare models",
@@ -16,7 +16,25 @@ type Row = { label: string; get: (v: Vehicle) => React.ReactNode; best?: (v: Veh
 const yes = <Check className="mx-auto size-5 text-kama-600" strokeWidth={2.5} aria-label="Yes" />;
 const no = <Minus className="mx-auto size-5 text-muted" aria-label="No" />;
 
+const lowestPrice = Math.min(...vehicles.map((v) => v.price));
+
 const groups: { title: string; rows: Row[] }[] = [
+  {
+    title: "Price",
+    rows: [
+      {
+        label: "Price (TT$)",
+        get: (v) => (
+          <>
+            {v.priceFrom && "From "}
+            {formatPrice(v)}
+            {v.priceNote && <span className="mt-0.5 block text-xs font-normal text-muted">{v.priceNote}</span>}
+          </>
+        ),
+        best: (v) => v.price === lowestPrice,
+      },
+    ],
+  },
   {
     title: "Capacity",
     rows: [

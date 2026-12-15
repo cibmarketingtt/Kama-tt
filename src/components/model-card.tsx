@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { fmt, type Vehicle } from "@/lib/vehicles";
+import { fmt, formatPrice, type Vehicle } from "@/lib/vehicles";
 
 export function ModelCard({ v, priority, index }: { v: Vehicle; priority?: boolean; index?: number }) {
   const stats = [
@@ -47,7 +47,10 @@ export function ModelCard({ v, priority, index }: { v: Vehicle; priority?: boole
           ))}
         </dl>
         <div className="mt-auto flex items-center justify-between pt-6">
-          <span className="font-cond text-sm text-navy-950 transition-colors group-hover:text-kama-600">Explore {v.name}</span>
+          <p>
+            <span className="font-cond block text-[11px] text-muted">{v.priceFrom ? "Starting from" : "Price"}</span>
+            <span className="font-headline mt-0.5 block text-2xl text-navy-950 transition-colors group-hover:text-kama-600">{formatPrice(v)}</span>
+          </p>
           <span className="cut-tr grid size-11 place-items-center bg-kama-600 text-white">
             <ArrowUpRight className="size-5 transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
           </span>

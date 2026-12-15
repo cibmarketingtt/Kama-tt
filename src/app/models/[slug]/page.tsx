@@ -9,7 +9,7 @@ import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
 import { SpecTable } from "@/components/spec-table";
 import { ButtonLink, SectionHeading, SlantPanel, SpecStrip, cx } from "@/components/ui";
-import { fmt, getVehicle, mmToFt, powertrain, vehicles } from "@/lib/vehicles";
+import { fmt, formatPrice, getVehicle, mmToFt, powertrain, vehicles } from "@/lib/vehicles";
 
 export function generateStaticParams() {
   return vehicles.map((v) => ({ slug: v.slug }));
@@ -103,6 +103,11 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               </span>
             </h1>
             <p className="mt-7 max-w-md text-lg text-white/75 sm:text-xl">{v.tagline}</p>
+            <p className="mt-7 border-l-2 border-cyan-accent pl-4">
+              <span className="font-cond block text-xs text-cyan-accent">{v.priceFrom ? "Starting from" : "Price"}</span>
+              <span className="font-headline mt-1 block text-3xl sm:text-4xl">{formatPrice(v)}</span>
+              {v.priceNote && <span className="mt-1 block text-sm text-white/60">{v.priceNote}</span>}
+            </p>
           </Reveal>
           <Reveal delay={0.12} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
             <ButtonLink href={`/book?type=test_drive&model=${v.slug}`} size="lg">
