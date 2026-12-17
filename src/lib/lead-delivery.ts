@@ -1,6 +1,5 @@
 import "server-only";
 
-import nodemailer, { type Transporter } from "nodemailer";
 import { leadTypeLabels, leadTypeNouns, type Lead } from "./lead-schema";
 import { locations, site } from "./site";
 import { getVehicle } from "./vehicles";
@@ -12,14 +11,22 @@ import { getVehicle } from "./vehicles";
                   Defaults to the sales inbox below.
   - SEND_CUSTOMER_CONFIRMATION=true also emails the customer an acknowledgement.
 
-  Sending needs an SMTP account: SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM.
+  Email is sent through Resend (resend.com):
+  - RESEND_API_KEY  An API key from the Resend dashboard (required to send).
+  - RESEND_FROM     The sender, on a domain verified in Resend.
+                    Defaults to "KAMA Website <website@southernsalestt.com>".
 */
 const DEFAULT_LEADS_EMAIL = "R.dabideen@southernsalestt.com";
 
 export const leadsRecipient = () => process.env.LEADS_EMAIL || DEFAULT_LEADS_EMAIL;
-export const emailConfigured = () => Boolean(process.env.SMTP_HOST);
+export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY);
+const DEFAULT_FROM = "KAMA Website <website@southernsalestt.com>";
 
-type Result = { channel: "sales-email" | "customer-email"; ok: boolean; error?: string };
+type Result = {
+  channel: "sales-email" | "customer-email";
+  ok: boolean;
+  error?: string;
+};
 
 /** Time in Trinidad & Tobago (AST, UTC-4, no daylight saving). */
 function ttTime(d = new Date()) {
@@ -54,17 +61,47 @@ export function buildLeadSummary(lead: Lead) {
   return lines.filter(([, val]) => val !== undefined && val !== "") as [string, string | number][];
 }
 
-let transporter: Transporter | null = null;
-function getTransport() {
-  if (!process.env.SMTP_HOST) return null;
-  transporter ??= nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: Number(process.env.SMTP_PORT) === 465,
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+type Email = {
+  to: string[];
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+};
+
+/** Send one email with the Resend API. Throws with Resend's message if it is refused. */
+async function sendEmail(email: Email, idempotencyKey: string) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      // A retried request with the same key is sent only once.
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || DEFAULT_FROM,
+      to: email.to,
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
+      reply_to: email.replyTo,
+    }),
+    signal: AbortSignal.timeout(10_000),
   });
-  return transporter;
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as {
+      message?: string;
+    } | null;
+    throw new Error(`Resend ${res.status}: ${body?.message ?? res.statusText}`);
+  }
 }
+
+const splitList = (s: string) =>
+  s
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
 
 const escHtml = (s: string | number) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -83,26 +120,26 @@ function summaryHtml(lead: Lead, leadId: string) {
 }
 
 export async function deliverLead(lead: Lead, leadId: string): Promise<Result[]> {
-  const mail = getTransport();
-  if (!mail) return [{ channel: "sales-email", ok: false, error: "SMTP not configured" }];
+  if (!emailConfigured()) return [{ channel: "sales-email", ok: false, error: "RESEND_API_KEY not set" }];
 
   const results: Result[] = [];
-  const from = process.env.SMTP_FROM || `KAMA Website <no-reply@kamamotors.co.tt>`;
   const v = getVehicle(lead.model);
   const loc = locations.find((l) => l.id === lead.location);
   const subject = `${leadTypeLabels[lead.type]} — ${v?.fullName ?? lead.model} — ${lead.firstName} ${lead.lastName} (${loc?.name})`;
 
   try {
-    await mail.sendMail({
-      from,
-      to: leadsRecipient(),
-      replyTo: lead.email,
-      subject,
-      html: summaryHtml(lead, leadId),
-      text: buildLeadSummary(lead)
-        .map(([k, val]) => `${k}: ${val}`)
-        .join("\n"),
-    });
+    await sendEmail(
+      {
+        to: splitList(leadsRecipient()),
+        replyTo: lead.email,
+        subject,
+        html: summaryHtml(lead, leadId),
+        text: buildLeadSummary(lead)
+          .map(([k, val]) => `${k}: ${val}`)
+          .join("\n"),
+      },
+      `${leadId}-sales`,
+    );
     results.push({ channel: "sales-email", ok: true });
   } catch (e) {
     results.push({ channel: "sales-email", ok: false, error: String(e) });
@@ -110,12 +147,14 @@ export async function deliverLead(lead: Lead, leadId: string): Promise<Result[]>
 
   if (process.env.SEND_CUSTOMER_CONFIRMATION === "true") {
     try {
-      await mail.sendMail({
-        from,
-        to: lead.email,
-        subject: `We've received your ${leadTypeNouns[lead.type]} — KAMA ${loc?.name ?? ""}`,
-        text: `Hi ${lead.firstName},\n\nThank you for your interest in the KAMA ${v?.fullName ?? ""}. Our ${loc?.name} team will contact you shortly${lead.preferredDate ? ` to confirm ${lead.preferredDate}` : ""}.\n\nNeed us sooner? Call ${loc?.phone}.\n\n${site.distributor}\n${site.url}`,
-      });
+      await sendEmail(
+        {
+          to: [lead.email],
+          subject: `We've received your ${leadTypeNouns[lead.type]} — KAMA ${loc?.name ?? ""}`,
+          text: `Hi ${lead.firstName},\n\nThank you for your interest in the KAMA ${v?.fullName ?? ""}. Our ${loc?.name} team will contact you shortly${lead.preferredDate ? ` to confirm ${lead.preferredDate}` : ""}.\n\nNeed us sooner? Call ${loc?.phone}.\n\n${site.distributor}\n${site.url}`,
+        },
+        `${leadId}-customer`,
+      );
       results.push({ channel: "customer-email", ok: true });
     } catch (e) {
       results.push({ channel: "customer-email", ok: false, error: String(e) });

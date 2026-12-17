@@ -12,7 +12,7 @@ Marketing and lead-capture site for KAMA commercial vehicles in Trinidad & Tobag
 - Self-hosted Archivo variable font, used as one family: regular width for text, expanded italic for model badges and headlines, condensed caps for labels, data and buttons
 - Design system (`src/app/globals.css`, `src/components/ui.tsx`): the three diagonal bars of the KAMA mark (`<Slashes />`, `.eyebrow`), chamfered corners on the logo's diagonal (`.cut`, `.cut-tr`), slanted hero panels (`<SlantPanel />`), flat hairline-ruled panels instead of shadowed cards, and a spec-sheet figure strip (`<SpecStrip />`)
 - Brand photos were 2× upscaled with Real-ESRGAN for sharper display on high-density screens
-- Zod validation shared by the browser and the server; Nodemailer for SMTP
+- Zod validation shared by the browser and the server; Resend for email
 
 ## Run it
 
@@ -49,14 +49,17 @@ timing check, rate limit), then `src/lib/lead-delivery.ts` emails a formatted su
 team at **R.dabideen@southernsalestt.com**. The customer's email is set as Reply-To, so sales can
 answer with one click.
 
-Configure it with environment variables (see `.env.example`):
+Email is sent with [Resend](https://resend.com). Configure it with environment variables (see
+`.env.example`):
 
-- **SMTP account (required to send):** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
+- **`RESEND_API_KEY` (required to send):** create one in Resend → API Keys.
+- **`RESEND_FROM`:** the sender. Its domain must be verified in Resend → Domains (add the DNS records
+  Resend shows). Defaults to `KAMA Website <website@southernsalestt.com>`.
 - **Recipient:** `LEADS_EMAIL` overrides the default address (comma-separate for more than one).
 - **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
 
-In `npm run dev` without SMTP, requests are saved to `.leads/<id>.txt`. In production without SMTP, the
-API returns 503 and the form asks the customer to call.
+In `npm run dev` without a Resend key, requests are saved to `.leads/<id>.txt`. In production without
+one, the API returns 503 and the form asks the customer to call.
 
 ## Deploying
 

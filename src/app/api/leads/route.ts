@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       console.info(`[leads] Email not configured — saved .leads/${leadId}.txt`);
       return Response.json({ ok: true, id: leadId, dev: true });
     }
-    console.error("[leads] SMTP not configured; lead not sent", leadId);
+    console.error("[leads] RESEND_API_KEY not set; lead not sent", leadId);
     return Response.json(
       { ok: false, message: "Online booking is temporarily unavailable. Please call your nearest branch." },
       { status: 503 },
