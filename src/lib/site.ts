@@ -4,7 +4,7 @@
 export const site = {
   name: "KAMA Trinidad & Tobago",
   shortName: "KAMA T&T",
-  url: "https://kamamotors.co.tt",
+  url: "https://kamacaribbean.com",
   distributor: "Southern Sales & Service Company Limited",
   tagline: "Reliable & affordable light commercial vehicles for every need.",
   description:

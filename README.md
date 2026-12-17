@@ -54,7 +54,7 @@ Email is sent with [Resend](https://resend.com). Configure it with environment v
 
 - **`RESEND_API_KEY` (required to send):** create one in Resend → API Keys.
 - **`RESEND_FROM`:** the sender. Its domain must be verified in Resend → Domains (add the DNS records
-  Resend shows). Defaults to `KAMA Website <website@southernsalestt.com>`.
+  Resend shows). Defaults to `KAMA Website <website@kamacaribbean.com>`.
 - **Recipient:** `LEADS_EMAIL` overrides the default address (comma-separate for more than one).
 - **Customer acknowledgement:** `SEND_CUSTOMER_CONFIRMATION=true`.
 
@@ -64,4 +64,4 @@ one, the API returns 503 and the form asks the customer to call.
 ## Deploying
 
 Works on any Node host. Vercel is the simplest: import the repo, add the environment variables and
-deploy. Point `kamamotors.co.tt` at it. Cache Components needs the Node.js runtime (the default).
+deploy. The live domain is `kamacaribbean.com` (`www` redirects to it). Cache Components needs the Node.js runtime (the default).

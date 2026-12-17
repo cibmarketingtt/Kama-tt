@@ -14,13 +14,13 @@ import { getVehicle } from "./vehicles";
   Email is sent through Resend (resend.com):
   - RESEND_API_KEY  An API key from the Resend dashboard (required to send).
   - RESEND_FROM     The sender, on a domain verified in Resend.
-                    Defaults to "KAMA Website <website@southernsalestt.com>".
+                    Defaults to "KAMA Website <website@kamacaribbean.com>".
 */
 const DEFAULT_LEADS_EMAIL = "R.dabideen@southernsalestt.com";
 
 export const leadsRecipient = () => process.env.LEADS_EMAIL || DEFAULT_LEADS_EMAIL;
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY);
-const DEFAULT_FROM = "KAMA Website <website@southernsalestt.com>";
+const DEFAULT_FROM = "KAMA Website <website@kamacaribbean.com>";
 
 type Result = {
   channel: "sales-email" | "customer-email";
